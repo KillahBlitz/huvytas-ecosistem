@@ -6,5 +6,5 @@
 
 <script>
 export default { name: 'Home' }
-export default './huvytashome.css'
+//export default './huvytashome.css'
 </script>
