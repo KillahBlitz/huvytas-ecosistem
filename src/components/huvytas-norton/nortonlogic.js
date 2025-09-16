@@ -8,13 +8,8 @@ const DECLINE_MESSAGES = {
   transaction_not_allowed: "La transacción no está permitida por el emisor.",
 };
 
-function humanMessageFromStripeError(err) {
-  if (!err) return "Ocurrió un error desconocido";
-  if (err.decline_code && DECLINE_MESSAGES[err.decline_code]) {
-    return DECLINE_MESSAGES[err.decline_code];
-  }
-  if (err.message) return err.message;
-  return "El pago fue rechazado. Intenta con otra tarjeta.";
+function humanMessageFromStripeError(error) {
+    return error
 }
 
 export async function StripeConection(formdata, pay_target, stripe) {
@@ -34,12 +29,7 @@ export async function StripeConection(formdata, pay_target, stripe) {
     }
     else{
         const {error, paymentIntent} = await confirmCardPayment(paymentMethod.id);
-        if (error) {
-            console.error("Error confirming payment:", error);
-            return { ok: false, error };
-        } else {
-            return { ok: true, paymentIntent };
-        }
+        humanMessageFromStripeError(error);
     }
 }
 
@@ -53,9 +43,8 @@ async function confirmCardPayment(payment_method_id) {
         body: JSON.stringify({ payment_method_id})
     });
     const data = await response.json();
-    console.log(data);
     if (data.status !== 'succeeded') {
-        return { error: { message: data.message || 'Error al procesar el pago' } };
+        return { error: data.details };
     }
     return data;
 }
