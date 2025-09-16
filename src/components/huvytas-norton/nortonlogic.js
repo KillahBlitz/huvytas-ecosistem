@@ -17,11 +17,10 @@ function humanMessageFromStripeError(err) {
   return "El pago fue rechazado. Intenta con otra tarjeta.";
 }
 
-
 export async function StripeConection(formdata, pay_target, stripe) {
     const { error, paymentMethod } = await stripe.createPaymentMethod({
         type: pay_target.type || 'card',
-        card: pay_target.card, // SOLO el cardNumber Element
+        card: pay_target.card,
         billing_details: {
             name:  formdata.name,
             email: formdata.email,
@@ -34,7 +33,7 @@ export async function StripeConection(formdata, pay_target, stripe) {
         return { ok: false, error };
     }
     else{
-        const {error, paymentIntent} = await confirmCardPayment(formdata.client_secret, paymentMethod.id, stripe);
+        const {error, paymentIntent} = await confirmCardPayment(paymentMethod.id);
         if (error) {
             console.error("Error confirming payment:", error);
             return { ok: false, error };
@@ -44,14 +43,19 @@ export async function StripeConection(formdata, pay_target, stripe) {
     }
 }
 
-async function confirmCardPayment(client_secret, payment_method_id, stripe) {
-    const { error, paymentIntent } = await stripe.confirmCardPayment(client_secret, {
-        payment_method: payment_method_id,
+async function confirmCardPayment(payment_method_id) {
+    //llamo a mi backend para crear el payment intent para confirmar el pago CREAR VARIABLE DE ENTORNO EN EL ENLACE
+    const response = await fetch("https://rk34o4op1c.execute-api.us-east-1.amazonaws.com/dev/NortonLambda", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ payment_method_id})
     });
-    if (error) {
-        console.error("Error confirming card payment:", error);
-        return { ok: false, error };
-    } else {
-        return { ok: true, paymentIntent };
+    const data = await response.json();
+    console.log(data);
+    if (data.status !== 'succeeded') {
+        return { error: { message: data.message || 'Error al procesar el pago' } };
     }
+    return data;
 }

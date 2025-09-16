@@ -485,6 +485,7 @@ export default {
     }
   },
   async mounted() {
+    //CREAR VARIABLE DE ENTORNO PARA PK_KEY_STRIPE
     const PK_KEY_STRIPE = "pk_test_51RlZybRew4x4CivuOAXn0YvAmRFubCX4fKrbS4yzBJumH4m4keekcSNFSKe8ilm3AMXIm5xfldT2erH5cXt8cxn900XVJv8Rgc";
     this.stripe = await loadStripe(PK_KEY_STRIPE);
     this.elements = this.stripe.elements();
