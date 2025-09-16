@@ -1,0 +1,189 @@
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+-webkit-appearance: none;
+margin: 0;
+}
+#nortonLP {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    padding: 20px;
+    width: 600px;
+    margin: 0 auto;
+}
+#template {
+    max-width: 900px; 
+    margin: 0 auto;
+    padding: 10px;
+    padding: 5px;
+    background-color: #f7f6f4;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    border-radius: 20px;
+}
+.logo {
+    margin-top: 5px;
+    width: 100px;
+    height: auto;
+    display: block;
+}
+
+#demostration {
+    background-color: transparent;
+    padding: 5px;
+}
+.container {
+    align-items: center;
+    text-align: center;
+}
+.container h1 {
+    font-size: 2em;
+    margin-bottom: 4px;
+    font-weight: bold;
+}
+#ImageDemo {
+    max-width: 400px;
+    width: 100%;
+    border-radius: 20px;
+}
+
+#price {
+    margin-top: 10px;
+    margin-left: 5px;
+}
+#price h3 {
+    font-size: 1.2rem;
+    text-justify: justify;
+    font-weight: bold;
+}
+#price h4 {
+    font-size: 1.5rem;
+    text-justify: justify;
+    margin-bottom: 2px;
+}
+#price span {
+    font-size: 0.9rem;
+    text-justify: justify;
+}
+
+.benefits-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 10px;
+    padding: 5px;
+    overflow-x: auto; 
+}
+.containerb {
+    flex: 1 1 auto;
+    text-align: center;
+    align-items: center;
+    margin-left: 2px;
+    margin-right: 2px;
+}
+.benefit-item {
+    flex: 1 1 auto;
+    text-align: center;
+    min-width: 80px; 
+}
+.circle-flow {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background:  #f7f6f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.circle-glow {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #FEFEFE 0%, #f7f6f4 50%, #FEFEFE 100%);
+    box-shadow: 0 0 0 1px #FEFEFE inset;
+    box-shadow: 
+        0 0 12px rgba(255, 221, 0, 0.4),
+        0 0 20px rgba(255, 221, 0, 0.3),
+        0 0 35px rgba(255, 221, 0, 0.2);
+    margin: 0 auto 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#icons {
+    width: 2rem;
+    height: 2rem;
+}
+.text-benefit {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    font-size: 10px;
+}
+.text-benefit p {
+    margin: 0;
+    font-weight: bold;
+}
+.form-wrapper {
+    background: #FEFEFE;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    margin-bottom: 15px;
+}
+.input-custom {
+    border-radius: 20px;
+    padding: 12px 15px;
+    border: 1px solid #eee;
+    background: #FEFEFE;
+    font-size: 0.95rem;
+}
+.input-custom-group.is-focused,
+.input-flow.is-focused {
+border: 1px solid #ffdd00;
+box-shadow: 0 0 6px rgba(255, 221, 0, 0.5);
+border-radius: 20px;
+}
+.input-custom:focus {
+    border: 1px solid #ffdd00;
+    box-shadow: 0 0 6px rgba(255, 221, 0, 0.5);
+    outline: none;
+}
+.input-custom-group {
+    border-radius: 20px;
+    border: 1px solid #eee;
+    background: #fff;
+    overflow: hidden;
+}
+.input-flow {
+    background: #FEFEFE;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.confirm-btn {
+    border-radius: 25px;
+    padding: 12px;
+    font-size: 1rem;
+    background: #ffeb3b;
+    border: none;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+.confirm-btn:hover {
+    background: #fdd835;
+}
+@media (max-width: 600px) {
+    #nortonLP {
+        width: 100%;
+        margin: 0;
+    }
+    .container h1 {
+        font-size: 1.4em;
+    }
+    #ImageDemo {
+        width: 85%;
+    }
+    .benefits-container {
+        gap: 5px;
+    }
+    .benefit-item {
+        min-width: 70px;
+    }
+}

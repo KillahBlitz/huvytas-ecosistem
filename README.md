@@ -1,2 +1,2 @@
 # huvytas-ecosistem
-Aplicacion de Huvytas Ecommerce Implementacion completa
+Sistema de Ventas en Pagina Web para Huvytas Adversiting
