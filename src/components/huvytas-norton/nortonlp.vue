@@ -134,7 +134,7 @@ z<template>
                             v-model="termsAccepted">
                         </div>
                         <div class="col-11">
-                            <p>Acepto los <a href="../../../public/Términos y Condiciones de Protección Norton.pdf" target="_blank">terminos y condiciones</a></p>
+                            <p>Acepto los <a href="../../../Terminos-y-Condiciones-Norton.pdf" target="_blank">terminos y condiciones</a></p>
                         </div>
                     </div>
                    <button 
