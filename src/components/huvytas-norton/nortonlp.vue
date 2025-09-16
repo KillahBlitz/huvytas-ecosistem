@@ -1,4 +1,4 @@
-<template>
+z<template>
     <div id="nortonLP">
         <div id="template">
             <img class="logo" src="../../assets/nortonmedia/norton.png" alt="Norton Logo" />
@@ -134,7 +134,7 @@
                             v-model="termsAccepted">
                         </div>
                         <div class="col-11">
-                            <p>Acepto los <a href="/terms-and-conditions" target="_blank">terminos y condiciones</a></p>
+                            <p>Acepto los <a href="../../../public/Términos y Condiciones de Protección Norton.pdf" target="_blank">terminos y condiciones</a></p>
                         </div>
                     </div>
                    <button 
