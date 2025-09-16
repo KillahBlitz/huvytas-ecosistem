@@ -4,12 +4,28 @@ const DECLINE_MESSAGES = {
   insufficient_funds: "Fondos insuficientes en la tarjeta.",
   lost_card: "La tarjeta está reportada como extraviada.",
   stolen_card: "La tarjeta está reportada como robada.",
-  do_not_honor: "El banco emisor no aprobó la transacción.",
-  transaction_not_allowed: "La transacción no está permitida por el emisor.",
+  expired_card: "La tarjeta ha expirado.",
+  incorrect_cvc: "El código de seguridad (CVC) es incorrecto.",
+  processing_error: "Ocurrió un error de procesamiento, intenta de nuevo.",
+  incorrect_number: "El número de la tarjeta es incorrecto.",
+  card_velocity_exceeded: "Se excedió el límite de intentos permitidos.",
+  //do_not_honor: "El banco emisor no aprobó la transacción.",
+  //transaction_not_allowed: "La transacción no está permitida por el emisor."
 };
 
-function humanMessageFromStripeError(error) {
-    return error
+
+export function humanMessageFromStripeError(error) {
+    if (!error) return null;
+
+    if (error.decline_code && DECLINE_MESSAGES[error.decline_code]) {
+        return DECLINE_MESSAGES[error.decline_code];
+    }
+
+    if (error.code && DECLINE_MESSAGES[error.code]) {
+        return DECLINE_MESSAGES[error.code];
+    }
+
+    return error.message || "Ocurrió un error con el pago.";
 }
 
 export async function StripeConection(formdata, pay_target, stripe) {
@@ -27,10 +43,12 @@ export async function StripeConection(formdata, pay_target, stripe) {
         console.error("Error creating payment method:", error);
         return { ok: false, error };
     }
-    else{
-        const {error, paymentIntent} = await confirmCardPayment(paymentMethod.id);
-        humanMessageFromStripeError(error);
+
+    const { error: confirmError, paymentIntent } = await confirmCardPayment(paymentMethod.id);
+    if (confirmError) {
+        return { ok: false, error: confirmError };
     }
+    return { ok: true, paymentIntent };
 }
 
 async function confirmCardPayment(payment_method_id) {
