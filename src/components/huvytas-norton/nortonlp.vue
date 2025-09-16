@@ -1,4 +1,4 @@
-z<template>
+<template>
     <div id="nortonLP">
         <div id="template">
             <img class="logo" src="../../assets/nortonmedia/norton.png" alt="Norton Logo" />
@@ -134,8 +134,11 @@ z<template>
                             v-model="termsAccepted">
                         </div>
                         <div class="col-11">
-                            <p>Acepto los <a href="../../../Terminos-y-Condiciones-Norton.pdf" target="_blank">terminos y condiciones</a></p>
+                            <p>Acepto los <a href="../../../public/Terminos-y-Condiciones-Norton.pdf" target="_blank">terminos y condiciones</a></p>
                         </div>
+                    </div>
+                    <div v-if="paymentError" class="text-danger mt-2">
+                        {{ paymentError }}
                     </div>
                    <button 
                     type="submit" 
@@ -145,9 +148,6 @@ z<template>
                         {{ loading ? 'Procesando...' : 'confirmar compra' }}
                     </button>
                 </form>
-
-
-                
             </div>
             <div>
                 <footer></footer>
@@ -450,7 +450,7 @@ z<template>
 
 <script>
 import { loadStripe } from '@stripe/stripe-js';
-import { StripeConection } from './nortonlogic.js';
+import { StripeConection, humanMessageFromStripeError } from './nortonlogic.js';
 
 export default {
   name: 'NortonLP',
@@ -469,6 +469,8 @@ export default {
       elNumber: null,
       elExpiry: null,
       elCvc: null,
+
+      paymentError: null,
 
       showSuccessModal: false,
       showErrorModal: false
@@ -558,9 +560,12 @@ export default {
         }
 
         const result = await StripeConection(data, pay_target, this.stripe);
-        
-        console.log(result);
-      this.loading = false;
+
+        if (!result.ok) {
+            this.paymentError = humanMessageFromStripeError(result.error);
+        } else {
+            this.paymentError = null;
+        }
     },
     closeModal() {
       this.showSuccessModal = false;
