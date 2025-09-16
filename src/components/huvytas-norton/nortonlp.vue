@@ -485,8 +485,8 @@ export default {
     }
   },
   async mounted() {
-    const PK_KEY_STRIPE = "pk_test_51RlZybRew4x4CivuOAXn0YvAmRFubCX4fKrbS4yzBJumH4m4keekcSNFSKe8ilm3AMXIm5xfldT2erH5cXt8cxn900XVJv8Rgc";
-    this.stripe = await loadStripe(PK_KEY_STRIPE);
+    const stripeKey = import.meta.env.VITE_PK_KEY_STRIPE;
+    this.stripe = await loadStripe(stripeKey);
     this.elements = this.stripe.elements();
 
     const style = {
