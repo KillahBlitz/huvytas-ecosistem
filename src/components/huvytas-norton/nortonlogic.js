@@ -35,7 +35,7 @@ export async function StripeConection(formdata, pay_target, stripe) {
 
 async function confirmCardPayment(payment_method_id) {
     //llamo a mi backend para crear el payment intent para confirmar el pago CREAR VARIABLE DE ENTORNO EN EL ENLACE
-    const response = await fetch("https://rk34o4op1c.execute-api.us-east-1.amazonaws.com/dev/NortonLambda", {
+    const response = await fetch(`${import.meta.env.VITE_API_URL}/NortonLambda`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
