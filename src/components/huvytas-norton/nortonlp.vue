@@ -1,7 +1,7 @@
 <template>
     <div id="nortonLP">
         <div id="template">
-            <img class="logo" src="../../assets/nortonmedia/norton.png" alt="Norton Logo" />
+            <img class="logo" src="../../assets/nortonmedia/Norton logo.PNG" alt="Norton Logo" />
             <div class="box" id="demostration">
                 <div class="container">
                     <h1 id="title">Protege tus dispositivos contra fraudes digitales.</h1>
@@ -13,7 +13,6 @@
                         <div class="old-price">
                             $360.00<span class="iva">+IVA</span>
                         </div>
-
                         <div class="new-price">
                             <div class="price-line">$299.00<span class="iva">+IVA</span></div>
                         </div>
@@ -178,7 +177,8 @@
     margin: 0;
     }
     #nortonLP {
-        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        /*font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;*/
+        font-family: 'Inter', Arial, Helvetica, sans-serif;
         padding: 20px;
         width: 600px;
         margin: 0 auto;
