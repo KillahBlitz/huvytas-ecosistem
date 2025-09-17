@@ -9,8 +9,6 @@ const DECLINE_MESSAGES = {
   processing_error: "Ocurrió un error de procesamiento, intenta de nuevo.",
   incorrect_number: "El número de la tarjeta es incorrecto.",
   card_velocity_exceeded: "Se excedió el límite de intentos permitidos.",
-  //do_not_honor: "El banco emisor no aprobó la transacción.",
-  //transaction_not_allowed: "La transacción no está permitida por el emisor."
 };
 
 
@@ -21,11 +19,42 @@ export function humanMessageFromStripeError(error) {
         return DECLINE_MESSAGES[error.decline_code];
     }
 
-    if (error.code && DECLINE_MESSAGES[error.code]) {
-        return DECLINE_MESSAGES[error.code];
+
+    const translations = [
+        { en: 'Your card was declined.', es: 'La tarjeta fue rechazada por el banco emisor.' },
+        { en: 'Your card has insufficient funds.', es: 'Fondos insuficientes en la tarjeta.' },
+        { en: 'Your card has expired.', es: 'La tarjeta ha expirado.' },
+        { en: 'Your card number is incorrect.', es: 'El número de la tarjeta es incorrecto.' },
+        { en: "Your card's security code is incorrect.", es: 'El código de seguridad (CVC) es incorrecto.' },
+        { en: 'Your card was reported lost.', es: 'La tarjeta está reportada como extraviada.' },
+        { en: 'Your card was reported stolen.', es: 'La tarjeta está reportada como robada.' },
+        { en: 'An error occurred while processing your card.', es: 'Ocurrió un error de procesamiento, intenta de nuevo.' },
+        { en: 'Your card was declined for making repeated attempts too frequently or exceeding its amount limit.', es: 'Se excedió el límite de intentos permitidos.' },
+        { en: 'Do not honor', es: 'El banco emisor no aprobó la transacción.' },
+        { en: 'Transaction not allowed', es: 'La transacción no está permitida por el emisor.' }
+    ];
+    function translateMessage(msg) {
+        for (const t of translations) {
+            if (msg.includes(t.en)) return t.es;
+        }
+        return msg;
     }
 
-    return error.message || "Ocurrió un error con el pago.";
+
+
+    if (typeof error === 'string') {
+        let clean = error.replace(/^Request\s+\w+:\s*/, '');
+        console.log('[Stripe error original]:', clean); 
+        return translateMessage(clean);
+    }
+
+    if (error.message) {
+        let clean = error.message.replace(/^Request\s+\w+:\s*/, '');
+        console.log('[Stripe error original]:', clean); 
+        return translateMessage(clean);
+    }
+
+    return "Ocurrió un error con el pago.";
 }
 
 export async function StripeConection(formdata, pay_target, stripe) {
