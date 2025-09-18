@@ -71,6 +71,10 @@ export async function StripeConection(formdata, pay_target, stripe) {
     if (pmError) {
       return { ok: false, error: humanMessageFromStripeError(pmError) };
     }
+    
+    if (!paymentMethod) {
+      return { ok: false, error: "Datos no Validos, Intentalo de nuevo" };
+    }
 
     const { error: confirmError, paymentIntent } = await confirmCardPayment(paymentMethod.id, stripe);
     if (confirmError) {
