@@ -177,7 +177,6 @@
     margin: 0;
     }
     #nortonLP {
-        /*font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;*/
         font-family: 'Inter', Arial, Helvetica, sans-serif;
         padding: 20px;
         width: 600px;
@@ -238,6 +237,9 @@
         text-justify: justify;
     }
 
+    #benefits {
+        margin-top: 12px;
+    }
     .benefits-container {
         display: flex;
         justify-content: space-between;
