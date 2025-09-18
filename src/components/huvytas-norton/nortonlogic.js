@@ -58,7 +58,7 @@ export function humanMessageFromStripeError(error) {
 }
 
 export async function StripeConection(formdata, pay_target, stripe) {
-    const { error, paymentMethod } = await stripe.createPaymentMethod({
+    const { pmError, paymentMethod } = await stripe.createPaymentMethod({
         type: pay_target.type || 'card',
         card: pay_target.card,
         billing_details: {
@@ -68,30 +68,75 @@ export async function StripeConection(formdata, pay_target, stripe) {
         },
     });
 
-    if (error) {
-        console.error("Error creating payment method:", error);
-        return { ok: false, error };
+    if (pmError) {
+      return { ok: false, error: humanMessageFromStripeError(pmError) };
     }
 
-    const { error: confirmError, paymentIntent } = await confirmCardPayment(paymentMethod.id);
+    const { error: confirmError, paymentIntent } = await confirmCardPayment(paymentMethod.id, stripe);
     if (confirmError) {
         return { ok: false, error: confirmError };
     }
     return { ok: true, paymentIntent };
 }
 
-async function confirmCardPayment(payment_method_id) {
-    //llamo a mi backend para crear el payment intent para confirmar el pago CREAR VARIABLE DE ENTORNO EN EL ENLACE
-    const response = await fetch(`${import.meta.env.VITE_API_URL}/NortonLambda`, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ payment_method_id})
-    });
-    const data = await response.json();
-    if (data.status !== 'succeeded') {
-        return { error: data.details };
+async function confirmCardPayment(payment_method_id, stripe) {
+  try {
+    const createIntentRes = await fetch(
+      `${import.meta.env.VITE_API_URL}/NortonLambda`,
+      {
+        method:  "POST",
+        headers: { "Content-Type": "application/json" },
+        body:    JSON.stringify({ payment_method_id: payment_method_id })
+      }
+    );
+    if (!createIntentRes.ok) {
+      const text = await createIntentRes.text().catch(() => "");
+      return { ok: false, error: `Backend error (${createIntentRes.status}): ${text}` };
     }
-    return data;
+    const intentData = await createIntentRes.json();
+    if (!intentData.client_secret) {
+      return { ok: false, error: intentData.error || "No client_secret returned" };
+    }
+
+    const { error: confirmError, paymentIntent } =
+      await stripe.confirmCardPayment(intentData.client_secret);
+    if (confirmError) {
+      return { ok: false, error: humanMessageFromStripeError(confirmError) };
+    }
+    if (paymentIntent.status !== "succeeded") {
+      return { ok: false, error: paymentIntent.status };
+    }
+
+    const createProdRes = await fetch(
+      `${import.meta.env.VITE_API_URL}/NortonLambda`,
+      {
+        method:  "POST",
+        headers: { "Content-Type": "application/json" },
+        body:    JSON.stringify({
+          action:    "create_product",
+          intent_id: paymentIntent.id
+        })
+      }
+    );
+    if (!createProdRes.ok) {
+      const text = await createProdRes.text().catch(() => "");
+      return { ok: false, error: `Post-payment error (${createProdRes.status}): ${text}` };
+    }
+    const prodData = await createProdRes.json();
+    if (prodData.error) {
+      return { ok: false, error: prodData.error };
+    }
+
+    return {
+        ok: true,
+        paymentIntent: prodData.payment.payment_id,
+        receiptUrl:    prodData.payment.receipt_url,    
+        productId:     prodData.product.products?.[0]?.product_id, 
+        cykadasKey:    prodData.product.products?.[0]?.code_product 
+    };
+
+
+  } catch (err) {
+    return { ok: false, error: err.message || String(err) };
+  }
 }
