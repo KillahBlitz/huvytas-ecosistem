@@ -1,7 +1,7 @@
 <template>
     <div id="nortonLP">
         <div id="template">
-            <img class="logo" src="../../assets/nortonmedia/norton.png" alt="Norton Logo" />
+            <img class="logo" src="../../assets/nortonmedia/Norton logo.PNG" alt="Norton Logo" />
             <div class="box" id="demostration">
                 <div class="container">
                     <h1 id="title">Protege tus dispositivos contra fraudes digitales.</h1>
@@ -13,7 +13,6 @@
                         <div class="old-price">
                             $360.00<span class="iva">+IVA</span>
                         </div>
-
                         <div class="new-price">
                             <div class="price-line">$299.00<span class="iva">+IVA</span></div>
                         </div>
@@ -74,10 +73,11 @@
                 </div>
             </div>
             <div id='card-element' class="mt-0">
-                <form class="p-3" @submit.prevent="InitStripe()">
-                    <div class="mb-3 form-wrapper">
-                        <input 
-                        type="text" 
+                <div v-if="!orderId">
+                  <form class="p-3" @submit.prevent="InitStripe()">
+                      <div class="mb-3 form-wrapper">
+                          <input 
+                          type="text" 
                         class="form-control input-custom" 
                         id="number_phone"
                         maxlength="10" 
@@ -137,17 +137,31 @@
                             <p>Acepto los <a href="../../../public/Terminos-y-Condiciones-Norton.pdf" target="_blank">terminos y condiciones</a></p>
                         </div>
                     </div>
-                    <div v-if="paymentError" class="text-danger mt-2">
-                        {{ paymentError }}
+                      <div v-if="paymentError" class="text-danger mt-2">
+                          {{ paymentError }}
+                      </div>
+                     <button 
+                      type="submit" 
+                      class="btn btn-warning w-100 fw-bold confirm-btn"
+                      :disabled="!isFormValid || loading"
+                      >
+                          {{ loading ? 'Procesando...' : 'confirmar compra' }}
+                      </button>
+                  </form>
+                </div>
+                <div v-else class="success-blur-container mt-4">
+                     <div class="success-blur-card">
+                        <img src="../../assets/nortonmedia/icons8-check.svg" alt="check success" class="success-blur-icon"/>
+                        <h3 class="success-blur-title">¡Compra exitosa!</h3>
+                        <p class="success-blur-detail">Id de pago: <b>xxxxxxxxxx</b><br>Id de producto: <b>xxxxxxxx</b></p>
+                        <p class="success-blur-detail">Key de producto: <b>XXXXXXXXXXX</b><br>Consulta tu nota <a href="" class="success-blur-link">aquí</a></p>
+                        <p class="success-blur-note">Nota: Todos estos datos se enviaron a tu correo</p>
+                        <div class="success-blur-contact">
+                            <p>Para factura, contáctanos en:<br><a href="mailto:facturacion@huvytas.com">facturacion@huvytas.com</a></p>
+                            <p>Para soporte, contáctanos en:<br><a href="mailto:soporte@huvytas.com">soporte@huvytas.com</a></p>
+                        </div>
                     </div>
-                   <button 
-                    type="submit" 
-                    class="btn btn-warning w-100 fw-bold confirm-btn"
-                    :disabled="!isFormValid || loading"
-                    >
-                        {{ loading ? 'Procesando...' : 'confirmar compra' }}
-                    </button>
-                </form>
+                </div>
             </div>
             <div>
                 <footer></footer>
@@ -163,7 +177,8 @@
     margin: 0;
     }
     #nortonLP {
-        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        /*font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;*/
+        font-family: 'Inter', Arial, Helvetica, sans-serif;
         padding: 20px;
         width: 600px;
         margin: 0 auto;
@@ -446,6 +461,71 @@
         #price .new-price .price-line { font-size: 1.9rem !important; }
         #price .iva { font-size: 0.75rem !important; }
     }     
+
+    .success-blur-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 350px;
+}
+.success-blur-card {
+    background: rgba(255,255,255,0.85);
+    border-radius: 28px;
+    box-shadow: 0 8px 32px 0 rgba(31,38,135,0.18), 0 1.5px 8px 0 rgba(100,100,100,0.10);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 36px 24px 24px 24px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    margin: 0 auto;
+    border: 1.5px solid rgba(200,200,200,0.18);
+}
+.success-blur-icon {
+    width: 90px;
+    height: 90px;
+    margin-bottom: 18px;
+    filter: drop-shadow(0 0 0.5rem xz#1e3a1b) drop-shadow(0 0 1.5rem #dfdfdf55) drop-shadow(0 2px 8px rgba(32, 255, 117, 0.322));
+}
+.success-blur-title {
+    font-size: 2.1rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #4BB543;
+}
+.success-blur-detail {
+    font-size: 1.08rem;
+    margin-bottom: 10px;
+}
+.success-blur-link {
+    color: #007bff;
+    text-decoration: underline;
+}
+.success-blur-link:hover {
+    color: #0056b3;
+}
+.success-blur-note {
+    font-size: 0.97rem;
+    color: #888;
+    margin-top: 6px;
+}
+.success-blur-contact {
+    font-size: 0.98rem;
+    color: #222;
+    margin-top: 10px;
+}
+@media (max-width: 600px) {
+    .success-blur-card {
+        padding: 18px 6px 18px 6px;
+        max-width: 98vw;
+    }
+    .success-blur-title {
+        font-size: 1.3rem;
+    }
+    .success-blur-detail {
+        font-size: 0.98rem;
+    }
+}
 </style>
 
 <script>
@@ -565,6 +645,7 @@ export default {
             this.paymentError = humanMessageFromStripeError(result.error);
         } else {
             this.paymentError = null;
+            this.orderId = result.paymentIntent && result.paymentIntent.id ? result.paymentIntent.id : true;
         }
     },
     closeModal() {
