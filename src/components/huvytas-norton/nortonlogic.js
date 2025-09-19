@@ -1,5 +1,5 @@
 
-/*const DECLINE_MESSAGES = {
+const DECLINE_MESSAGES = {
   generic_decline: "La tarjeta fue rechazada por el banco emisor.",
   insufficient_funds: "Fondos insuficientes en la tarjeta.",
   lost_card: "La tarjeta está reportada como extraviada.",
@@ -9,7 +9,7 @@
   processing_error: "Ocurrió un error de procesamiento, intenta de nuevo.",
   incorrect_number: "El número de la tarjeta es incorrecto.",
   card_velocity_exceeded: "Se excedió el límite de intentos permitidos.",
-};*/
+};
 
 
 export function humanMessageFromStripeError(error) {
@@ -44,13 +44,11 @@ export function humanMessageFromStripeError(error) {
 
     if (typeof error === 'string') {
         let clean = error.replace(/^Request\s+\w+:\s*/, '');
-        console.log('[Stripe error original]:', clean); 
         return translateMessage(clean);
     }
 
     if (error.message) {
         let clean = error.message.replace(/^Request\s+\w+:\s*/, '');
-        console.log('[Stripe error original]:', clean); 
         return translateMessage(clean);
     }
 
@@ -58,7 +56,7 @@ export function humanMessageFromStripeError(error) {
 }
 
 export async function StripeConection(formdata, pay_target, stripe) {
-    const { error, paymentMethod } = await stripe.createPaymentMethod({
+    const { pmError, paymentMethod } = await stripe.createPaymentMethod({
         type: pay_target.type || 'card',
         card: pay_target.card,
         billing_details: {
@@ -68,29 +66,82 @@ export async function StripeConection(formdata, pay_target, stripe) {
         },
     });
 
-    if (error) {
-        console.error("Error creating payment method:", error);
-        return { ok: false, error };
+    if (pmError) {
+      return { ok: false, error: humanMessageFromStripeError(pmError) };
+    }
+    
+    if (!paymentMethod) {
+      return { ok: false, error: "Datos no Validos, Intentalo de nuevo" };
     }
 
-    const { error: confirmError, paymentIntent } = await confirmCardPayment(paymentMethod.id);
+    const { error: confirmError, data } = await confirmCardPayment(paymentMethod.id, stripe);
     if (confirmError) {
         return { ok: false, error: confirmError };
     }
-    return { ok: true, paymentIntent };
+    return { ok: true, data };
 }
 
-async function confirmCardPayment(payment_method_id) {
-    const response = await fetch(`${import.meta.env.VITE_API_URL}/NortonLambda`, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ payment_method_id})
-    });
-    const data = await response.json();
-    if (data.status !== 'succeeded') {
-        return { error: data.details };
+async function confirmCardPayment(payment_method_id, stripe) {
+  try {
+    const createIntentRes = await fetch(
+      `${import.meta.env.VITE_API_URL}/NortonLambda`,
+      {
+        method:  "POST",
+        headers: { "Content-Type": "application/json" },
+        body:    JSON.stringify({ payment_method_id: payment_method_id })
+      }
+    );
+    if (!createIntentRes.ok) {
+      const text = await createIntentRes.text().catch(() => "");
+      return { ok: false, error: `Backend error (${createIntentRes.status}): ${text}` };
     }
-    return data;
+    const intentData = await createIntentRes.json();
+    if (!intentData.client_secret) {
+      return { ok: false, error: intentData.error || "No client_secret returned" };
+    }
+
+    const { error: confirmError, paymentIntent } =
+      await stripe.confirmCardPayment(intentData.client_secret);
+    if (confirmError) {
+      return { ok: false, error: humanMessageFromStripeError(confirmError) };
+    }
+    if (paymentIntent.status !== "succeeded") {
+      return { ok: false, error: paymentIntent.status };
+    }
+
+    const createProdRes = await fetch(
+      `${import.meta.env.VITE_API_URL}/NortonLambda`,
+      {
+        method:  "POST",
+        headers: { "Content-Type": "application/json" },
+        body:    JSON.stringify({
+          action:    "create_product",
+          intent_id: paymentIntent.id
+        })
+      }
+    );
+    if (!createProdRes.ok) {
+      const text = await createProdRes.text().catch(() => "");
+      return { ok: false, error: `Post-payment error (${createProdRes.status}): ${text}` };
+    }
+    const prodData = await createProdRes.json();
+    if (prodData.error) {
+      return { ok: false, error: prodData.error };
+    }
+
+    const data = {
+        paymentIntent: prodData.payment.payment_id,
+        receiptUrl:    prodData.payment.receipt_url,    
+        productId:     prodData.product.products?.[0]?.product_id, 
+        cykadasKey:    prodData.product.products?.[0]?.code_product 
+    }
+    return {
+          ok: true,
+          data
+    };
+
+
+  } catch (err) {
+    return { ok: false, error: err.message || String(err) };
+  }
 }

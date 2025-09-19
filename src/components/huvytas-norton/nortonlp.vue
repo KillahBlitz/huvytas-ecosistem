@@ -1,7 +1,7 @@
 <template>
     <div id="nortonLP">
         <div id="template">
-            <img class="logo" src="../../assets/nortonmedia/Norton logo.PNG" alt="Norton Logo" />
+            <img class="logo" src="../../assets/nortonmedia/Nortonlogo.png" alt="Norton Logo" />
             <div class="box" id="demostration">
                 <div class="container">
                     <h1 id="title">Protege tus dispositivos contra fraudes digitales.</h1>
@@ -134,7 +134,7 @@
                             v-model="termsAccepted">
                         </div>
                         <div class="col-11">
-                            <p>Acepto los <a href="../../../public/Terminos-y-Condiciones-Norton.pdf" target="_blank">terminos y condiciones</a></p>
+                            <p>Acepto los <a href="/Terminos-y-Condiciones-Norton.pdf" target="_blank">terminos y condiciones</a></p>
                         </div>
                     </div>
                       <div v-if="paymentError" class="card-error">
@@ -162,8 +162,12 @@
                      <div class="success-blur-card">
                         <img src="../../assets/nortonmedia/icons8-check.svg" alt="check success" class="success-blur-icon"/>
                         <h3 class="success-blur-title">¡Compra exitosa!</h3>
-                        <p class="success-blur-detail">Id de pago: <b>{{ paymentIntent }}</b><br>Id de producto: <b>{{ productId }}</b></p>
-                        <p class="success-blur-detail">Key de producto: <b>{{ cykadasKey }}</b><br>Consulta tu nota <a :href="receiptUrl" class="success-blur-link">aquí</a></p>
+                        <p class="success-blur-detail">
+                            Id de pago: <br>{{ paymentIntent }}<br>
+                            Id de producto: <br>{{ productId }}<br>
+                            Key de producto: <br>{{ cykadasKey }}<br>
+                            Consulta tu nota <a :href="receiptUrl" class="success-blur-link" target="_blank" rel="noopener" >aquí</a>
+                        </p>
                         <p class="success-blur-note">Nota: Todos estos datos se enviaron a tu correo</p>
                         <div class="success-blur-contact">
                             <p>Para factura, contáctanos en:<br><a href="mailto:facturacion@huvytas.com">facturacion@huvytas.com</a></p>
@@ -672,16 +676,17 @@ export default {
         }   
 
         const result = await StripeConection(data, pay_target, this.stripe);
-
         if (!result.ok) {
             this.paymentError = humanMessageFromStripeError(result.error);
             this.loading = false;
         } else { 
+            console.log(result.data);
             this.paymentError = null;
-            this.paymentIntent = result.paymentIntent;
-            this.idproduct = result.productId;
-            this.cykadasKey = result.cykadasKey;
-            this.receiptUrl = result.receiptUrl;
+            this.orderId = true;
+            this.paymentIntent = result.data.paymentIntent;
+            this.productId = result.data.productId;
+            this.cykadasKey = result.data.cykadasKey;
+            this.receiptUrl = result.data.receiptUrl;
         }
     },
     closeModal() {
