@@ -1,7 +1,7 @@
 <template>
     <div id="nortonLP">
         <div id="template">
-            <img class="logo" src="../../assets/nortonmedia/Norton logo.PNG" alt="Norton Logo" />
+            <img class="logo" src="../../assets/nortonmedia/Nortonlogo.png" alt="Norton Logo" />
             <div class="box" id="demostration">
                 <div class="container">
                     <h1 id="title">Protege tus dispositivos contra fraudes digitales.</h1>
@@ -134,11 +134,11 @@
                             v-model="termsAccepted">
                         </div>
                         <div class="col-11">
-                            <p>Acepto los <a href="../../../public/Terminos-y-Condiciones-Norton.pdf" target="_blank">terminos y condiciones</a></p>
+                            <p>Acepto los <a href="/Terminos-y-Condiciones-Norton.pdf" target="_blank">terminos y condiciones</a></p>
                         </div>
                     </div>
-                      <div v-if="paymentError" class="text-danger mt-2">
-                          {{ paymentError }}
+                      <div v-if="paymentError" class="card-error">
+                         {{ paymentError }}
                       </div>
                      <button 
                       type="submit" 
@@ -149,16 +149,29 @@
                       </button>
                   </form>
                 </div>
+                <!--<div v-else-if="error" class="success-blur-container mt-4">
+                     <div class="success-blur-card">
+                        <img src="../../assets/nortonmedia/icons8-cancel-50.svg" alt="cross out error" class="error-blur-icon"/>
+                        <p class="success-blur-note">Hubo un error al realizar la compra, intentelo mas tarde</p>
+                        <div class="success-blur-contact">
+                            <p>Para soporte, contáctanos en:<br><a href="mailto:contacto@huvytas.com">contacto@huvytas.com</a></p>
+                        </div>
+                    </div>
+                </div>-->
                 <div v-else class="success-blur-container mt-4">
                      <div class="success-blur-card">
                         <img src="../../assets/nortonmedia/icons8-check.svg" alt="check success" class="success-blur-icon"/>
                         <h3 class="success-blur-title">¡Compra exitosa!</h3>
-                        <p class="success-blur-detail">Id de pago: <b>xxxxxxxxxx</b><br>Id de producto: <b>xxxxxxxx</b></p>
-                        <p class="success-blur-detail">Key de producto: <b>XXXXXXXXXXX</b><br>Consulta tu nota <a href="" class="success-blur-link">aquí</a></p>
+                        <p class="success-blur-detail">
+                            Id de pago: <br>{{ paymentIntent }}<br>
+                            Id de producto: <br>{{ productId }}<br>
+                            Key de producto: <br>{{ cykadasKey }}<br>
+                            Consulta tu nota <a :href="receiptUrl" class="success-blur-link" target="_blank" rel="noopener" >aquí</a>
+                        </p>
                         <p class="success-blur-note">Nota: Todos estos datos se enviaron a tu correo</p>
                         <div class="success-blur-contact">
                             <p>Para factura, contáctanos en:<br><a href="mailto:facturacion@huvytas.com">facturacion@huvytas.com</a></p>
-                            <p>Para soporte, contáctanos en:<br><a href="mailto:soporte@huvytas.com">soporte@huvytas.com</a></p>
+                            <p>Para soporte, contáctanos en:<br><a href="mailto:contacto@huvytas.com">contacto@huvytas.com</a></p>
                         </div>
                     </div>
                 </div>
@@ -465,11 +478,12 @@
     }     
 
     .success-blur-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 350px;
-}
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 350px;
+        margin-bottom: 2rem;
+    }
 .success-blur-card {
     background: rgba(255,255,255,0.85);
     border-radius: 28px;
@@ -489,6 +503,14 @@
     margin-bottom: 18px;
     filter: drop-shadow(0 0 0.5rem xz#1e3a1b) drop-shadow(0 0 1.5rem #dfdfdf55) drop-shadow(0 2px 8px rgba(32, 255, 117, 0.322));
 }
+
+.error-blur-icon {
+    width: 90px;
+    height: 90px;
+    margin-bottom: 18px;
+    filter: drop-shadow(0 0 0.5rem xz#be1e1e) drop-shadow(0 0 1.5rem #dfdfdf55) drop-shadow(0 2px 8px rgb(255, 1, 1));
+}
+
 .success-blur-title {
     font-size: 2.1rem;
     font-weight: 700;
@@ -516,6 +538,13 @@
     color: #222;
     margin-top: 10px;
 }
+
+.card-error {
+    color: #f52900;
+    margin-bottom: 12px;
+    font-size: 1rem;
+    text-align: center;
+}
 @media (max-width: 600px) {
     .success-blur-card {
         padding: 18px 6px 18px 6px;
@@ -538,24 +567,29 @@ export default {
   name: 'NortonLP',
   data() {
     return {
-      form: {
-        email: '',
-        name: '',
-        number_phone: '',
-      },
-      termsAccepted: false,
-      loading: false,
-      orderId: null,
-      stripe: null,
-      elements: null,
-      elNumber: null,
-      elExpiry: null,
-      elCvc: null,
+        form: {
+            email: '',
+            name: '',
+            number_phone: '',
+        },
+        termsAccepted: false,
+        loading: false,
+        orderId: null,
+        stripe: null,
+        elements: null,
+        elNumber: null,
+        elExpiry: null,
+        elCvc: null,
 
-      paymentError: null,
+        paymentError: null,
 
-      showSuccessModal: false,
-      showErrorModal: false
+        paymentIntent: null,
+        receiptUrl: null,    
+        productId:  null, 
+        cykadasKey: null, 
+
+        showSuccessModal: false,
+        showErrorModal: false
     }
   },
   computed: {
@@ -639,15 +673,20 @@ export default {
             card: this.elNumber,
             elExpiry: this.elExpiry,
             elCvc: this.elCvc
-        }
+        }   
 
         const result = await StripeConection(data, pay_target, this.stripe);
-
         if (!result.ok) {
             this.paymentError = humanMessageFromStripeError(result.error);
-        } else {
+            this.loading = false;
+        } else { 
+            console.log(result.data);
             this.paymentError = null;
-            this.orderId = result.paymentIntent && result.paymentIntent.id ? result.paymentIntent.id : true;
+            this.orderId = true;
+            this.paymentIntent = result.data.paymentIntent;
+            this.productId = result.data.productId;
+            this.cykadasKey = result.data.cykadasKey;
+            this.receiptUrl = result.data.receiptUrl;
         }
     },
     closeModal() {

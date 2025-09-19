@@ -44,13 +44,11 @@ export function humanMessageFromStripeError(error) {
 
     if (typeof error === 'string') {
         let clean = error.replace(/^Request\s+\w+:\s*/, '');
-        console.log('[Stripe error original]:', clean); 
         return translateMessage(clean);
     }
 
     if (error.message) {
         let clean = error.message.replace(/^Request\s+\w+:\s*/, '');
-        console.log('[Stripe error original]:', clean); 
         return translateMessage(clean);
     }
 
@@ -76,11 +74,11 @@ export async function StripeConection(formdata, pay_target, stripe) {
       return { ok: false, error: "Datos no Validos, Intentalo de nuevo" };
     }
 
-    const { error: confirmError, paymentIntent } = await confirmCardPayment(paymentMethod.id, stripe);
+    const { error: confirmError, data } = await confirmCardPayment(paymentMethod.id, stripe);
     if (confirmError) {
         return { ok: false, error: confirmError };
     }
-    return { ok: true, paymentIntent };
+    return { ok: true, data };
 }
 
 async function confirmCardPayment(payment_method_id, stripe) {
@@ -131,12 +129,15 @@ async function confirmCardPayment(payment_method_id, stripe) {
       return { ok: false, error: prodData.error };
     }
 
-    return {
-        ok: true,
+    const data = {
         paymentIntent: prodData.payment.payment_id,
         receiptUrl:    prodData.payment.receipt_url,    
         productId:     prodData.product.products?.[0]?.product_id, 
         cykadasKey:    prodData.product.products?.[0]?.code_product 
+    }
+    return {
+          ok: true,
+          data
     };
 
 
