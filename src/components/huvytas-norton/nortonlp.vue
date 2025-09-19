@@ -75,16 +75,17 @@
             <div id='card-element' class="mt-0">
                 <div v-if="!orderId">
                   <form class="p-3" @submit.prevent="InitStripe()">
-                      <div class="mb-3 form-wrapper">
-                          <input 
-                          type="text" 
-                        class="form-control input-custom" 
-                        id="number_phone"
-                        maxlength="10" 
-                        v-model="form.number_phone" 
-                        placeholder="Número de teléfono"
-                        @input="maskphone"
-                        required
+                    <div class="mb-3 form-wrapper">
+                        <input 
+                            type="text" 
+                            class="form-control input-custom" 
+                            id="number_phone"
+                            minlength="10"
+                            maxlength="10" 
+                            v-model="form.number_phone" 
+                            placeholder="Número de teléfono"
+                            @input="maskphone"
+                            required
                         />
                     </div>
                     <div class="mb-3 form-wrapper">
@@ -592,16 +593,21 @@ export default {
         showErrorModal: false
     }
   },
-  computed: {
-    isFormValid() {
-      return (
-        this.form.email &&
-        this.form.name &&
-        this.form.number_phone &&
-        this.termsAccepted
-      )
-    }
-  },
+    computed: {
+        phoneError() {
+            // Solo mostrar error si el usuario ya escribió algo
+            return this.form.number_phone && !/^\d{10}$/.test(this.form.number_phone);
+        },
+        isFormValid() {
+            return (
+                this.form.email &&
+                this.form.name &&
+                this.form.number_phone &&
+                this.termsAccepted &&
+                !this.phoneError
+            )
+        }
+    },
   async mounted() {
     const stripeKey = import.meta.env.VITE_PK_KEY_STRIPE;
     this.stripe = await loadStripe(stripeKey);
@@ -647,48 +653,47 @@ export default {
   },
   methods: {
     maskphone(e) {
-      let value = e.target.value.replace(/\D/g, "");
-      value = value.slice(0, 10);
-      e.target.value = value;
-      this.form.number_phone = value;
+            let value = e.target.value.replace(/\D/g, "");
+            value = value.slice(0, 10);
+            e.target.value = value;
+            this.form.number_phone = value;
     },
-    async InitStripe() {
+        async InitStripe() {
+            if (!this.isFormValid) {
+                // Validación visual, no alert
+                return;
+            }
 
-        if (!this.isFormValid) {
-            alert("Por favor, completa todos los campos y acepta los términos.");
-            return;
-        }
+            this.loading = true;
 
-        this.loading = true;
+            const data = {
+                name: this.form.name,
+                email: this.form.email,
+                phone: this.form.number_phone,
+                amount: 3299,
+                currency: 'mxn',
+            }
+            const pay_target = {
+                type: 'card',
+                card: this.elNumber,
+                elExpiry: this.elExpiry,
+                elCvc: this.elCvc
+            }
 
-        const data = {
-            name: this.form.name,
-            email: this.form.email,
-            phone: this.form.number_phone,
-            amount: 3299,
-            currency: 'mxn',
-        }
-        const pay_target = {
-            type: 'card',
-            card: this.elNumber,
-            elExpiry: this.elExpiry,
-            elCvc: this.elCvc
-        }   
-
-        const result = await StripeConection(data, pay_target, this.stripe);
-        if (!result.ok) {
-            this.paymentError = humanMessageFromStripeError(result.error);
-            this.loading = false;
-        } else { 
-            console.log(result.data);
-            this.paymentError = null;
-            this.orderId = true;
-            this.paymentIntent = result.data.paymentIntent;
-            this.productId = result.data.productId;
-            this.cykadasKey = result.data.cykadasKey;
-            this.receiptUrl = result.data.receiptUrl;
-        }
-    },
+            const result = await StripeConection(data, pay_target, this.stripe);
+            if (!result.ok) {
+                this.paymentError = humanMessageFromStripeError(result.error);
+                this.loading = false;
+            } else { 
+                console.log(result.data);
+                this.paymentError = null;
+                this.orderId = true;
+                this.paymentIntent = result.data.paymentIntent;
+                this.productId = result.data.productId;
+                this.cykadasKey = result.data.cykadasKey;
+                this.receiptUrl = result.data.receiptUrl;
+            }
+        },
     closeModal() {
       this.showSuccessModal = false;
       this.showErrorModal = false;
