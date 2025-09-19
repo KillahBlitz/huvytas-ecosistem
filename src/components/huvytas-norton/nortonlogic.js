@@ -11,16 +11,8 @@ const DECLINE_MESSAGES = {
   card_velocity_exceeded: "Se excedió el límite de intentos permitidos.",
 };
 
-
-export function humanMessageFromStripeError(error) {
-    if (!error) return null;
-
-    if (error.decline_code && DECLINE_MESSAGES[error.decline_code]) {
-        return DECLINE_MESSAGES[error.decline_code];
-    }
-
-
-    const translations = [
+function translateMessage(msg) {
+  const translations = [
         { en: 'Your card was declined.', es: 'La tarjeta fue rechazada por el banco emisor.' },
         { en: 'Your card has insufficient funds.', es: 'Fondos insuficientes en la tarjeta.' },
         { en: 'Your card has expired.', es: 'La tarjeta ha expirado.' },
@@ -33,14 +25,19 @@ export function humanMessageFromStripeError(error) {
         { en: 'Do not honor', es: 'El banco emisor no aprobó la transacción.' },
         { en: 'Transaction not allowed', es: 'La transacción no está permitida por el emisor.' }
     ];
-    function translateMessage(msg) {
-        for (const t of translations) {
-            if (msg.includes(t.en)) return t.es;
-        }
-        return msg;
+  for (const t of translations) {
+    if (msg.includes(t.en)) return t.es;
+  }
+  return msg;
+}
+
+
+export function humanMessageFromStripeError(error) {
+    if (!error) return null;
+
+    if (error.decline_code && DECLINE_MESSAGES[error.decline_code]) {
+        return DECLINE_MESSAGES[error.decline_code];
     }
-
-
 
     if (typeof error === 'string') {
         let clean = error.replace(/^Request\s+\w+:\s*/, '');
