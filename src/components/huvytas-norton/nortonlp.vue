@@ -138,7 +138,16 @@
                             <p>Acepto los <a href="/Terminos-y-Condiciones-Norton.pdf" target="_blank">terminos y condiciones</a></p>
                         </div>
                     </div>
-                      <div v-if="paymentError" class="card-error">
+                    <div v-if="paymentError === true" class="success-blur-container mt-4">
+                    <div class="success-blur-card">
+                            <img src="../../assets/nortonmedia/icons8-cancel-50.svg" alt="cross out error" class="error-blur-icon"/>
+                            <p class="success-blur-note">Hubo un error al realizar la compra, intentelo mas tarde</p>
+                            <div class="success-blur-contact">
+                                <p>Para soporte, contáctanos en:<br><a href="mailto:contacto@huvytas.com">contacto@huvytas.com</a></p>
+                            </div>
+                        </div>
+                    </div>
+                      <div v-else-if="paymentError && paymentError != true " class="card-error">
                          {{ paymentError }}
                       </div>
                      <button 
@@ -150,15 +159,6 @@
                       </button>
                   </form>
                 </div>
-                <!--<div v-else-if="error" class="success-blur-container mt-4">
-                     <div class="success-blur-card">
-                        <img src="../../assets/nortonmedia/icons8-cancel-50.svg" alt="cross out error" class="error-blur-icon"/>
-                        <p class="success-blur-note">Hubo un error al realizar la compra, intentelo mas tarde</p>
-                        <div class="success-blur-contact">
-                            <p>Para soporte, contáctanos en:<br><a href="mailto:contacto@huvytas.com">contacto@huvytas.com</a></p>
-                        </div>
-                    </div>
-                </div>-->
                 <div v-else class="success-blur-container mt-4">
                      <div class="success-blur-card">
                         <img src="../../assets/nortonmedia/icons8-check.svg" alt="check success" class="success-blur-icon"/>
@@ -167,7 +167,7 @@
                             Id de pago: <br>{{ paymentIntent }}<br>
                             Id de producto: <br>{{ productId }}<br>
                             Key de producto: <br>{{ cykadasKey }}<br>
-                            Consulta tu nota <a :href="receiptUrl" class="success-blur-link" target="_blank" rel="noopener" >aquí</a>
+                            Consulta tu nota de pago <a :href="receiptUrl" class="success-blur-link" target="_blank" rel="noopener" >aquí</a>
                         </p>
                         <p class="success-blur-note">Nota: Todos estos datos se enviaron a tu correo</p>
                         <div class="success-blur-contact">
@@ -562,7 +562,7 @@
 
 <script>
 import { loadStripe } from '@stripe/stripe-js';
-import { StripeConection, humanMessageFromStripeError } from './nortonlogic.js';
+import { StripeConection, humanMessageFromStripeError, isGenericError } from './nortonlogic.js';
 
 export default {
   name: 'NortonLP',
@@ -595,7 +595,6 @@ export default {
   },
     computed: {
         phoneError() {
-            // Solo mostrar error si el usuario ya escribió algo
             return this.form.number_phone && !/^\d{10}$/.test(this.form.number_phone);
         },
         isFormValid() {
@@ -653,47 +652,66 @@ export default {
   },
   methods: {
     maskphone(e) {
-            let value = e.target.value.replace(/\D/g, "");
+            const value = e.target.value.replace(/\D/g, "");
             value = value.slice(0, 10);
             e.target.value = value;
             this.form.number_phone = value;
     },
         async InitStripe() {
-            if (!this.isFormValid) {
-                // Validación visual, no alert
+        if (!this.isFormValid) {
+            return;
+        }
+
+        this.loading = true;
+
+        const data = {
+            name: this.form.name,
+            email: this.form.email,
+            phone: this.form.number_phone,
+            amount: 3299,
+            currency: 'mxn',
+        }
+        const pay_target = {
+            type: 'card',
+            card: this.elNumber,
+            elExpiry: this.elExpiry,
+            elCvc: this.elCvc
+        }
+
+        try {
+            const result = await StripeConection(data, pay_target, this.stripe);
+
+            if (!result.ok) {
+                
+                console.log("ERROR CAPTURADO:", result.error);
+
+                if (isGenericError(result.error === true)) {
+                    this.paymentError = 'LOST CONECTION ERROR';
+                    this.paymentError = true;
+                    this.orderId = null;
+
+                } else {
+                    this.paymentError = result.error;
+                }
+
+                this.orderId = null;
+                this.loading = false;
                 return;
             }
 
-            this.loading = true;
 
-            const data = {
-                name: this.form.name,
-                email: this.form.email,
-                phone: this.form.number_phone,
-                amount: 3299,
-                currency: 'mxn',
-            }
-            const pay_target = {
-                type: 'card',
-                card: this.elNumber,
-                elExpiry: this.elExpiry,
-                elCvc: this.elCvc
-            }
-
-            const result = await StripeConection(data, pay_target, this.stripe);
-            if (!result.ok) {
-                this.paymentError = humanMessageFromStripeError(result.error);
-                this.loading = false;
-            } else { 
-                console.log(result.data);
-                this.paymentError = null;
-                this.orderId = true;
-                this.paymentIntent = result.data.paymentIntent;
-                this.productId = result.data.productId;
-                this.cykadasKey = result.data.cykadasKey;
-                this.receiptUrl = result.data.receiptUrl;
-            }
-        },
+            this.paymentError = null;
+            this.orderId = true;
+            this.paymentIntent = result.data.paymentIntent;
+            this.productId = result.data.productId;
+            this.cykadasKey = result.data.cykadasKey;
+            this.receiptUrl = result.data.receiptUrl;
+        } catch (e) {
+            this.paymentError = true;
+             this.orderId = null;
+            this.loading = false;
+        }
+    },
     closeModal() {
       this.showSuccessModal = false;
       this.showErrorModal = false;

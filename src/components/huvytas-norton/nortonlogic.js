@@ -28,6 +28,9 @@ function translateMessage(msg) {
   for (const t of translations) {
     if (msg.includes(t.en)) return t.es;
   }
+  if(msg ==="LOST CONECTION ERRROR"){
+    return true;
+  }
   return msg;
 }
 
@@ -40,17 +43,34 @@ export function humanMessageFromStripeError(error) {
     }
 
     if (typeof error === 'string') {
-        let clean = error.replace(/^Request\s+\w+:\s*/, '');
+        const clean = error.replace(/^Request\s+\w+:\s*/, '');
         return translateMessage(clean);
     }
 
     if (error.message) {
-        let clean = error.message.replace(/^Request\s+\w+:\s*/, '');
+        const clean = error.message.replace(/^Request\s+\w+:\s*/, '');
         return translateMessage(clean);
     }
 
     return "Ocurrió un error con el pago.";
 }
+
+export function isGenericError(error) {
+  if (!error) return false;
+  const normalized = String(error).toLowerCase();
+
+
+  if (normalized.includes("lost conection error")) return true;
+
+  if (normalized.includes("backend error")) return true;
+
+  if (normalized.includes("failed to fetch")) return true;
+  if (normalized.includes("network error")) return true;
+  if (normalized.includes("cors")) return true;
+
+  return false;
+}
+
 
 export async function StripeConection(formdata, pay_target, stripe) {
     const { pmError, paymentMethod } = await stripe.createPaymentMethod({
@@ -139,6 +159,7 @@ async function confirmCardPayment(payment_method_id, stripe) {
 
 
   } catch (err) {
-    return { ok: false, error: err.message || String(err) };
+    return { ok: false, error: "LOST CONECTION ERRROR" };
   }
 }
+
