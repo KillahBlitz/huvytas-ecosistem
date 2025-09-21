@@ -24,10 +24,11 @@ const translations = [
       { en: 'Do not honor', es: 'El banco emisor no aprobó la transacción.' },
       { en: 'Transaction not allowed', es: 'La transacción no está permitida por el emisor.' }
   ];
-  
+
   for (const t of translations) {
     if (msg.includes(t.en)) return t.es;
   }
+  
   return msg;
 }
 

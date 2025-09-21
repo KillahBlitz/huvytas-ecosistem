@@ -76,13 +76,13 @@
                 <div v-if="!orderId">
                      <div v-if="paymentError === true" class="success-blur-container mt-4">
                         <div class="success-blur-card">
-                        <img src="../../assets/nortonmedia/icons8-cancel-50.svg" alt="cross out error" class="error-blur-icon"/>
-                        <p class="success-blur-note">Hubo un error al realizar la compra, inténtelo más tarde</p>
-                        <div class="success-blur-contact">
-                            <p>Para soporte, contáctanos en:<br>
-                            <a href="mailto:contacto@huvytas.com">contacto@huvytas.com</a>
-                            </p>
-                        </div>
+                            <img src="../../assets/nortonmedia/icons8-cancel-50.svg" alt="cross out error" class="error-blur-icon"/>
+                            <p class="success-blur-note">Hubo un error al realizar la compra, inténtelo más tarde</p>
+                            <div class="success-blur-contact">
+                                <p>Para soporte, contáctanos en:<br>
+                                <a href="mailto:contacto@huvytas.com">contacto@huvytas.com</a>
+                                </p>
+                            </div>
                         </div>
                     </div>
                   <form v-else class="p-3" @submit.prevent="InitStripe()">
@@ -149,17 +149,14 @@
                             <p>Acepto los <a href="/Terminos-y-Condiciones-Norton.pdf" target="_blank">terminos y condiciones</a></p>
                         </div>
                     </div>
-                      <div v-if="paymentError && paymentError != true " class="card-error">
-                         {{ paymentError }}
-                      </div>
+                    <div v-if="paymentError && paymentError != true " class="card-error">{{ paymentError }}</div>
                      <button 
-                      type="submit" 
-                      class="btn btn-warning w-100 fw-bold confirm-btn"
-                      :disabled="!isFormValid || loading"
-                      >  
-                            <span v-if="loading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-                            {{ loading ? 'Procesando...' : 'Confirmar compra' }}
-                      </button>
+                    type="submit" 
+                    class="btn btn-warning w-100 fw-bold confirm-btn"
+                    :disabled="!isFormValid || loading">  
+                        <span v-if="loading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                        {{ loading ? 'Procesando...' : 'Confirmar compra' }}
+                    </button>
                   </form>
                 </div>
                 <div v-else class="success-blur-container mt-4">
