@@ -123,4 +123,3 @@ async function confirmCardPayment(payment_method_id, stripe) {
       return { ok: false, error: humanMessageFromStripeError(confirmError) };
   }
 }
-

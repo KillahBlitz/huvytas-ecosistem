@@ -487,6 +487,7 @@
         align-items: center;
         min-height: 350px;
         margin-bottom: 2rem;
+        padding: 0 10px;
     }
 .success-blur-card {
     background: rgba(255,255,255,0.85);
