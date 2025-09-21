@@ -83,7 +83,6 @@ async function confirmCardPayment(payment_method_id, stripe) {
     const { error: confirmError, paymentIntent } =
       await stripe.confirmCardPayment(intentData.client_secret);
     if (confirmError) {
-      //analizar el flujo aqui, ahora nos llegan los errores en espaniol y no se porque si eran en ingles
       return { ok: false, error: humanMessageFromStripeError(confirmError) };
     }
     if (paymentIntent.status !== "succeeded") {
