@@ -1,3 +1,15 @@
+const DECLINE_MESSAGES = {
+  generic_decline: "La tarjeta fue rechazada por el banco emisor.",
+  insufficient_funds: "Fondos insuficientes en la tarjeta.",
+  lost_card: "La tarjeta está reportada como extraviada.",
+  stolen_card: "La tarjeta está reportada como robada.",
+  expired_card: "La tarjeta ha expirado.",
+  incorrect_cvc: "El código de seguridad (CVC) es incorrecto.",
+  processing_error: "Ocurrió un error de procesamiento, intenta de nuevo.",
+  incorrect_number: "El número de la tarjeta es incorrecto.",
+  card_velocity_exceeded: "Se excedió el límite de intentos permitidos.",
+};
+
 function translateMessage(msg) {
 const translations = [
       { en: 'Your card was declined.', es: 'La tarjeta fue rechazada por el banco emisor.' },
@@ -22,6 +34,10 @@ const translations = [
 
 export function humanMessageFromStripeError(error) {
     if (!error) return null;
+
+    if (error.decline_code && DECLINE_MESSAGES[error.decline_code]) {
+        return DECLINE_MESSAGES[error.decline_code];
+    }
 
     if (typeof error === 'string') {
         const clean = error.replace(/^Request\s+\w+:\s*/, '');
