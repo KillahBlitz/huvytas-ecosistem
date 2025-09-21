@@ -562,7 +562,7 @@
 
 <script>
 import { loadStripe } from '@stripe/stripe-js';
-import { StripeConection, humanMessageFromStripeError, isGenericError } from './nortonlogic.js';
+import { StripeConection} from './nortonlogic.js';
 
 export default {
   name: 'NortonLP',
@@ -681,24 +681,11 @@ export default {
         try {
             const result = await StripeConection(data, pay_target, this.stripe);
 
-            if (!result.ok) {
-                
-                console.log("ERROR CAPTURADO:", result.error);
-
-                if (isGenericError(result.error === true)) {
-                    this.paymentError = 'LOST CONECTION ERROR';
-                    this.paymentError = true;
-                    this.orderId = null;
-
-                } else {
-                    this.paymentError = result.error;
-                }
-
-                this.orderId = null;
+            if (!result.ok) {  
+                this.paymentError = result.error
                 this.loading = false;
                 return;
             }
-
 
             this.paymentError = null;
             this.orderId = true;
