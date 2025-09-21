@@ -122,6 +122,9 @@ async function confirmCardPayment(payment_method_id, stripe) {
       return { ok: false, error: `Post-payment error (${createProdRes.status}): ${text}` };
     }
     const prodData = await createProdRes.json();
+    if (prodData.product.status === 'Failed') {
+      return { ok: false, error: humanMessageFromStripeError(confirmError) };
+    }
     if (prodData.error) {
       return { ok: false, error: prodData.error };
     }
