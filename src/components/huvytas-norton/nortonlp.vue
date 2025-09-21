@@ -74,7 +74,18 @@
             </div>
             <div id='card-element' class="mt-0">
                 <div v-if="!orderId">
-                  <form class="p-3" @submit.prevent="InitStripe()">
+                     <div v-if="paymentError === true" class="success-blur-container mt-4">
+                        <div class="success-blur-card">
+                        <img src="../../assets/nortonmedia/icons8-cancel-50.svg" alt="cross out error" class="error-blur-icon"/>
+                        <p class="success-blur-note">Hubo un error al realizar la compra, inténtelo más tarde</p>
+                        <div class="success-blur-contact">
+                            <p>Para soporte, contáctanos en:<br>
+                            <a href="mailto:contacto@huvytas.com">contacto@huvytas.com</a>
+                            </p>
+                        </div>
+                        </div>
+                    </div>
+                  <form v-else class="p-3" @submit.prevent="InitStripe()">
                     <div class="mb-3 form-wrapper">
                         <input 
                             type="text" 
@@ -138,24 +149,16 @@
                             <p>Acepto los <a href="/Terminos-y-Condiciones-Norton.pdf" target="_blank">terminos y condiciones</a></p>
                         </div>
                     </div>
-                    <div v-if="paymentError === true" class="success-blur-container mt-4">
-                    <div class="success-blur-card">
-                            <img src="../../assets/nortonmedia/icons8-cancel-50.svg" alt="cross out error" class="error-blur-icon"/>
-                            <p class="success-blur-note">Hubo un error al realizar la compra, intentelo mas tarde</p>
-                            <div class="success-blur-contact">
-                                <p>Para soporte, contáctanos en:<br><a href="mailto:contacto@huvytas.com">contacto@huvytas.com</a></p>
-                            </div>
-                        </div>
-                    </div>
-                      <div v-else-if="paymentError && paymentError != true " class="card-error">
+                      <div v-if="paymentError && paymentError != true " class="card-error">
                          {{ paymentError }}
                       </div>
                      <button 
                       type="submit" 
                       class="btn btn-warning w-100 fw-bold confirm-btn"
                       :disabled="!isFormValid || loading"
-                      >
-                          {{ loading ? 'Procesando...' : 'confirmar compra' }}
+                      >  
+                            <span v-if="loading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                            {{ loading ? 'Procesando...' : 'Confirmar compra' }}
                       </button>
                   </form>
                 </div>
@@ -164,12 +167,12 @@
                         <img src="../../assets/nortonmedia/icons8-check.svg" alt="check success" class="success-blur-icon"/>
                         <h3 class="success-blur-title">¡Compra exitosa!</h3>
                         <p class="success-blur-detail">
-                            Id de pago: <br>{{ paymentIntent }}<br>
-                            Id de producto: <br>{{ productId }}<br>
-                            Key de producto: <br>{{ cykadasKey }}<br>
-                            Consulta tu nota de pago <a :href="receiptUrl" class="success-blur-link" target="_blank" rel="noopener" >aquí</a>
+                            <span class="success-blur-note">Id de pago:</span><br>{{ paymentIntent }}<br>
+                            <span class="success-blur-note">Id de producto:</span><br>{{ productId }}<br>
+                            <span class="success-blur-note">Key de producto:</span><br>{{ cykadasKey }}<br>
+                            <span class="success-note">Consulta tu nota de pago </span><a :href="receiptUrl" class="success-blur-link" target="_blank" rel="noopener" >aquí</a>
                         </p>
-                        <p class="success-blur-note">Nota: Todos estos datos se enviaron a tu correo</p>
+                        <p class="success-blur-note">Nota: Toma una captura por si tienes algún problema</p>
                         <div class="success-blur-contact">
                             <p>Para factura, contáctanos en:<br><a href="mailto:facturacion@huvytas.com">facturacion@huvytas.com</a></p>
                             <p>Para soporte, contáctanos en:<br><a href="mailto:contacto@huvytas.com">contacto@huvytas.com</a></p>
@@ -514,6 +517,13 @@
 
 .success-blur-title {
     font-size: 2.1rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #4BB543;
+}
+
+.success-note {
+    font-size: 1.08Srem;
     font-weight: 700;
     margin-bottom: 12px;
     color: #4BB543;
