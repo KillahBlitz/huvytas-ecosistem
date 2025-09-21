@@ -74,17 +74,29 @@
             </div>
             <div id='card-element' class="mt-0">
                 <div v-if="!orderId">
-                  <form class="p-3" @submit.prevent="InitStripe()">
-                      <div class="mb-3 form-wrapper">
-                          <input 
-                          type="text" 
-                        class="form-control input-custom" 
-                        id="number_phone"
-                        maxlength="10" 
-                        v-model="form.number_phone" 
-                        placeholder="Número de teléfono"
-                        @input="maskphone"
-                        required
+                     <div v-if="paymentError === true" class="success-blur-container mt-4">
+                        <div class="success-blur-card">
+                            <img src="../../assets/nortonmedia/icons8-cancel-50.svg" alt="cross out error" class="error-blur-icon"/>
+                            <p class="success-blur-note">Hubo un error al realizar la compra, inténtelo más tarde</p>
+                            <div class="success-blur-contact">
+                                <p>Para soporte, contáctanos en:<br>
+                                <a href="mailto:contacto@huvytas.com">contacto@huvytas.com</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                  <form v-else class="p-3" @submit.prevent="InitStripe()">
+                    <div class="mb-3 form-wrapper">
+                        <input 
+                            type="text" 
+                            class="form-control input-custom" 
+                            id="number_phone"
+                            minlength="10"
+                            maxlength="10" 
+                            v-model="form.number_phone" 
+                            placeholder="Número de teléfono"
+                            @input="maskphone"
+                            required
                         />
                     </div>
                     <div class="mb-3 form-wrapper">
@@ -137,38 +149,27 @@
                             <p>Acepto los <a href="/Terminos-y-Condiciones-Norton.pdf" target="_blank">terminos y condiciones</a></p>
                         </div>
                     </div>
-                      <div v-if="paymentError" class="card-error">
-                         {{ paymentError }}
-                      </div>
+                    <div v-if="paymentError && paymentError != true " class="card-error">{{ paymentError }}</div>
                      <button 
-                      type="submit" 
-                      class="btn btn-warning w-100 fw-bold confirm-btn"
-                      :disabled="!isFormValid || loading"
-                      >
-                          {{ loading ? 'Procesando...' : 'confirmar compra' }}
-                      </button>
+                    type="submit" 
+                    class="btn btn-warning w-100 fw-bold confirm-btn"
+                    :disabled="!isFormValid || loading">  
+                        <span v-if="loading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                        {{ loading ? 'Procesando...' : 'Confirmar compra' }}
+                    </button>
                   </form>
                 </div>
-                <!--<div v-else-if="error" class="success-blur-container mt-4">
-                     <div class="success-blur-card">
-                        <img src="../../assets/nortonmedia/icons8-cancel-50.svg" alt="cross out error" class="error-blur-icon"/>
-                        <p class="success-blur-note">Hubo un error al realizar la compra, intentelo mas tarde</p>
-                        <div class="success-blur-contact">
-                            <p>Para soporte, contáctanos en:<br><a href="mailto:contacto@huvytas.com">contacto@huvytas.com</a></p>
-                        </div>
-                    </div>
-                </div>-->
                 <div v-else class="success-blur-container mt-4">
                      <div class="success-blur-card">
                         <img src="../../assets/nortonmedia/icons8-check.svg" alt="check success" class="success-blur-icon"/>
                         <h3 class="success-blur-title">¡Compra exitosa!</h3>
                         <p class="success-blur-detail">
-                            Id de pago: <br>{{ paymentIntent }}<br>
-                            Id de producto: <br>{{ productId }}<br>
-                            Key de producto: <br>{{ cykadasKey }}<br>
-                            Consulta tu nota <a :href="receiptUrl" class="success-blur-link" target="_blank" rel="noopener" >aquí</a>
+                            <span class="success-blur-note">Id de pago:</span><br>{{ paymentIntent }}<br>
+                            <span class="success-blur-note">Id de producto:</span><br>{{ productId }}<br>
+                            <span class="success-blur-note">Key de producto:</span><br>{{ cykadasKey }}<br>
+                            <span class="success-note">Consulta tu nota de pago </span><a :href="receiptUrl" class="success-blur-link" target="_blank" rel="noopener" >aquí</a>
                         </p>
-                        <p class="success-blur-note">Nota: Todos estos datos se enviaron a tu correo</p>
+                        <p class="success-blur-note">Nota: Toma una captura por si tienes algún problema</p>
                         <div class="success-blur-contact">
                             <p>Para factura, contáctanos en:<br><a href="mailto:facturacion@huvytas.com">facturacion@huvytas.com</a></p>
                             <p>Para soporte, contáctanos en:<br><a href="mailto:contacto@huvytas.com">contacto@huvytas.com</a></p>
@@ -483,6 +484,7 @@
         align-items: center;
         min-height: 350px;
         margin-bottom: 2rem;
+        padding: 0 10px;
     }
 .success-blur-card {
     background: rgba(255,255,255,0.85);
@@ -513,6 +515,13 @@
 
 .success-blur-title {
     font-size: 2.1rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #4BB543;
+}
+
+.success-note {
+    font-size: 1.08Srem;
     font-weight: 700;
     margin-bottom: 12px;
     color: #4BB543;
@@ -561,7 +570,7 @@
 
 <script>
 import { loadStripe } from '@stripe/stripe-js';
-import { StripeConection, humanMessageFromStripeError } from './nortonlogic.js';
+import { StripeConection} from './nortonlogic.js';
 
 export default {
   name: 'NortonLP',
@@ -592,16 +601,20 @@ export default {
         showErrorModal: false
     }
   },
-  computed: {
-    isFormValid() {
-      return (
-        this.form.email &&
-        this.form.name &&
-        this.form.number_phone &&
-        this.termsAccepted
-      )
-    }
-  },
+    computed: {
+        phoneError() {
+            return this.form.number_phone && !/^\d{10}$/.test(this.form.number_phone);
+        },
+        isFormValid() {
+            return (
+                this.form.email &&
+                this.form.name &&
+                this.form.number_phone &&
+                this.termsAccepted &&
+                !this.phoneError
+            )
+        }
+    },
   async mounted() {
     const stripeKey = import.meta.env.VITE_PK_KEY_STRIPE;
     this.stripe = await loadStripe(stripeKey);
@@ -647,15 +660,13 @@ export default {
   },
   methods: {
     maskphone(e) {
-      let value = e.target.value.replace(/\D/g, "");
-      value = value.slice(0, 10);
-      e.target.value = value;
-      this.form.number_phone = value;
+            const value = e.target.value.replace(/\D/g, "");
+            value = value.slice(0, 10);
+            e.target.value = value;
+            this.form.number_phone = value;
     },
-    async InitStripe() {
-
+        async InitStripe() {
         if (!this.isFormValid) {
-            alert("Por favor, completa todos los campos y acepta los términos.");
             return;
         }
 
@@ -673,20 +684,27 @@ export default {
             card: this.elNumber,
             elExpiry: this.elExpiry,
             elCvc: this.elCvc
-        }   
+        }
 
-        const result = await StripeConection(data, pay_target, this.stripe);
-        if (!result.ok) {
-            this.paymentError = humanMessageFromStripeError(result.error);
-            this.loading = false;
-        } else { 
-            console.log(result.data);
+        try {
+            const result = await StripeConection(data, pay_target, this.stripe);
+
+            if (!result.ok) {  
+                this.paymentError = result.error
+                this.loading = false;
+                return;
+            }
+
             this.paymentError = null;
             this.orderId = true;
             this.paymentIntent = result.data.paymentIntent;
             this.productId = result.data.productId;
             this.cykadasKey = result.data.cykadasKey;
             this.receiptUrl = result.data.receiptUrl;
+        } catch (e) {
+            this.paymentError = true;
+             this.orderId = null;
+            this.loading = false;
         }
     },
     closeModal() {
