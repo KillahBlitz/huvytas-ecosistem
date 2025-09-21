@@ -1,4 +1,3 @@
-
 const DECLINE_MESSAGES = {
   generic_decline: "La tarjeta fue rechazada por el banco emisor.",
   insufficient_funds: "Fondos insuficientes en la tarjeta.",
@@ -11,6 +10,28 @@ const DECLINE_MESSAGES = {
   card_velocity_exceeded: "Se excedió el límite de intentos permitidos.",
 };
 
+function translateMessage(msg) {
+const translations = [
+      { en: 'Your card was declined.', es: 'La tarjeta fue rechazada por el banco emisor.' },
+      { en: 'Your card has insufficient funds.', es: 'Fondos insuficientes en la tarjeta.' },
+      { en: 'Your card has expired.', es: 'La tarjeta ha expirado.' },
+      { en: 'Your card number is incorrect.', es: 'El número de la tarjeta es incorrecto.' },
+      { en: "Your card's security code is incorrect.", es: 'El código de seguridad (CVC) es incorrecto.' },
+      { en: 'Your card was reported lost.', es: 'La tarjeta está reportada como extraviada.' },
+      { en: 'Your card was reported stolen.', es: 'La tarjeta está reportada como robada.' },
+      { en: 'An error occurred while processing your card.', es: 'Ocurrió un error de procesamiento, intenta de nuevo.' },
+      { en: 'Your card was declined for making repeated attempts too frequently or exceeding its amount limit.', es: 'Se excedió el límite de intentos permitidos.' },
+      { en: 'Do not honor', es: 'El banco emisor no aprobó la transacción.' },
+      { en: 'Transaction not allowed', es: 'La transacción no está permitida por el emisor.' }
+  ];
+
+  for (const t of translations) {
+    if (msg.includes(t.en)) return t.es;
+  }
+  
+  return msg;
+}
+
 
 export function humanMessageFromStripeError(error) {
     if (!error) return null;
@@ -19,40 +40,16 @@ export function humanMessageFromStripeError(error) {
         return DECLINE_MESSAGES[error.decline_code];
     }
 
-
-    const translations = [
-        { en: 'Your card was declined.', es: 'La tarjeta fue rechazada por el banco emisor.' },
-        { en: 'Your card has insufficient funds.', es: 'Fondos insuficientes en la tarjeta.' },
-        { en: 'Your card has expired.', es: 'La tarjeta ha expirado.' },
-        { en: 'Your card number is incorrect.', es: 'El número de la tarjeta es incorrecto.' },
-        { en: "Your card's security code is incorrect.", es: 'El código de seguridad (CVC) es incorrecto.' },
-        { en: 'Your card was reported lost.', es: 'La tarjeta está reportada como extraviada.' },
-        { en: 'Your card was reported stolen.', es: 'La tarjeta está reportada como robada.' },
-        { en: 'An error occurred while processing your card.', es: 'Ocurrió un error de procesamiento, intenta de nuevo.' },
-        { en: 'Your card was declined for making repeated attempts too frequently or exceeding its amount limit.', es: 'Se excedió el límite de intentos permitidos.' },
-        { en: 'Do not honor', es: 'El banco emisor no aprobó la transacción.' },
-        { en: 'Transaction not allowed', es: 'La transacción no está permitida por el emisor.' }
-    ];
-    function translateMessage(msg) {
-        for (const t of translations) {
-            if (msg.includes(t.en)) return t.es;
-        }
-        return msg;
-    }
-
-
-
     if (typeof error === 'string') {
-        let clean = error.replace(/^Request\s+\w+:\s*/, '');
+        const clean = error.replace(/^Request\s+\w+:\s*/, '');
         return translateMessage(clean);
     }
 
     if (error.message) {
-        let clean = error.message.replace(/^Request\s+\w+:\s*/, '');
+        const clean = error.message.replace(/^Request\s+\w+:\s*/, '');
         return translateMessage(clean);
     }
-
-    return "Ocurrió un error con el pago.";
+    return true;
 }
 
 export async function StripeConection(formdata, pay_target, stripe) {
@@ -139,9 +136,7 @@ async function confirmCardPayment(payment_method_id, stripe) {
           ok: true,
           data
     };
-
-
   } catch (err) {
-    return { ok: false, error: err.message || String(err) };
+      return { ok: false, error: humanMessageFromStripeError(confirmError) };
   }
 }
