@@ -164,12 +164,12 @@
                         <img src="../../assets/nortonmedia/icons8-check.svg" alt="check success" class="success-blur-icon"/>
                         <h3 class="success-blur-title">¡Compra exitosa!</h3>
                         <p class="success-blur-detail">
+                            <span class="success-blur-note"> En breve recibiras un correo con el link para iniciar la descarga de tu licencia Norton</span><br /><br>
                             <span class="success-blur-note">Id de pago:</span><br>{{ paymentIntent }}<br>
                             <span class="success-blur-note">Id de producto:</span><br>{{ productId }}<br>
                             <span class="success-blur-note">Key de producto:</span><br>{{ cykadasKey }}<br>
                             <span class="success-note">Consulta tu nota de pago </span><a :href="receiptUrl" class="success-blur-link" target="_blank" rel="noopener" >aquí</a>
                         </p>
-                        <p class="success-blur-note">Nota: Toma una captura por si tienes algún problema</p>
                         <div class="success-blur-contact">
                             <p>Para factura, contáctanos en:<br><a href="mailto:facturacion@huvytas.com">facturacion@huvytas.com</a></p>
                             <p>Para soporte, contáctanos en:<br><a href="mailto:contacto@huvytas.com">contacto@huvytas.com</a></p>
