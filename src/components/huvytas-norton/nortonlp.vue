@@ -8,16 +8,13 @@
                     <img id="ImageDemo" src="../../assets/nortonmedia/imgdemo.png" alt="Image Demo" />
                 </div>
                 <div id="price" class="container mt-3">
-                    <h3 class="text-center mb-4">Norton 3 dispositivos (6 meses)</h3>
-                    <div class="row justify-content-center">
-                        <div class="col-5 text-center">
-                            <p class="mb-1 fw-bold">Precio normal:</p>
-                            <p class="text-muted mb-0">$360 MXN + IVA</p>
+                    <h3 class="text-center mb-2">Norton 3 dispositivos (6 meses)</h3>
+                    <div class="row">
+                        <div class="col-5 nonoffer-box text-center fw-bold">
+                            Precio normal:<br>$360 MXN + IVA
                         </div>
-                        <div class="col-5">
-                            <div class="offer-box text-center fw-bold">
-                                🔥 Oferta Especial:<br> $299 MXN + IVA
-                            </div>
+                        <div class="col-5 offer-box text-center fw-bold">
+                            🔥Oferta Especial:<br>$299 MXN + IVA
                         </div>
                     </div>
                 </div>
@@ -419,11 +416,21 @@
         to { opacity: 1; transform: scale(1); }
     }
 
-    .offer-box {
-        background: #ffcc00;   
+    .nonoffer-box {
+        background: transparent;   
         color: #000;
-        padding: 15px;
+        padding: 8px;
+        border: none;
+        text-align: center !important;
+    }
+
+    .offer-box {
+        margin-left: 20px;
+        background: #ffeb3b;   
+        color: #000;
+        padding: 8px;
         border-radius: 10px;   
+        text-align: center !important;
         box-shadow: 0 2px 6px rgba(0,0,0,0.15);
     }
 
@@ -434,8 +441,6 @@
         margin-top: 6px;
         }
 
-
-
     #price .new-price {
         display: flex;
         flex-direction: column;
@@ -444,7 +449,6 @@
         margin-left: 6px;
         min-width: 0;
     }
-
 
     #price .new-price .price-line {
         font-size: 2.6rem !important; 
@@ -460,12 +464,6 @@
         color: #555;
     }
 
-    @media (max-width: 600px) {
-        #price .old-price { font-size: 1.4rem !important; }
-        #price .new-price .price-line { font-size: 1.9rem !important; }
-        #price .iva { font-size: 0.75rem !important; }
-    }     
-
     .success-blur-container {
         display: flex;
         justify-content: center;
@@ -474,86 +472,91 @@
         margin-bottom: 2rem;
         padding: 0 10px;
     }
-.success-blur-card {
-    background: rgba(255,255,255,0.85);
-    border-radius: 28px;
-    box-shadow: 0 8px 32px 0 rgba(31,38,135,0.18), 0 1.5px 8px 0 rgba(100,100,100,0.10);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    padding: 36px 24px 24px 24px;
-    max-width: 420px;
-    width: 100%;
-    text-align: center;
-    margin: 0 auto;
-    border: 1.5px solid rgba(200,200,200,0.18);
-}
-.success-blur-icon {
-    width: 90px;
-    height: 90px;
-    margin-bottom: 18px;
-    filter: drop-shadow(0 0 0.5rem xz#1e3a1b) drop-shadow(0 0 1.5rem #dfdfdf55) drop-shadow(0 2px 8px rgba(32, 255, 117, 0.322));
-}
-
-.error-blur-icon {
-    width: 90px;
-    height: 90px;
-    margin-bottom: 18px;
-    filter: drop-shadow(0 0 0.5rem xz#be1e1e) drop-shadow(0 0 1.5rem #dfdfdf55) drop-shadow(0 2px 8px rgb(255, 1, 1));
-}
-
-.success-blur-title {
-    font-size: 2.1rem;
-    font-weight: 700;
-    margin-bottom: 12px;
-    color: #4BB543;
-}
-
-.success-note {
-    font-size: 1.08Srem;
-    font-weight: 700;
-    margin-bottom: 12px;
-    color: #4BB543;
-}
-.success-blur-detail {
-    font-size: 1.08rem;
-    margin-bottom: 10px;
-}
-.success-blur-link {
-    color: #007bff;
-    text-decoration: underline;
-}
-.success-blur-link:hover {
-    color: #0056b3;
-}
-.success-blur-note {
-    font-size: 0.97rem;
-    color: #888;
-    margin-top: 6px;
-}
-.success-blur-contact {
-    font-size: 0.98rem;
-    color: #222;
-    margin-top: 10px;
-}
-
-.card-error {
-    color: #f52900;
-    margin-bottom: 12px;
-    font-size: 1rem;
-    text-align: center;
-}
-@media (max-width: 600px) {
     .success-blur-card {
-        padding: 18px 6px 18px 6px;
-        max-width: 98vw;
+        background: rgba(255,255,255,0.85);
+        border-radius: 28px;
+        box-shadow: 0 8px 32px 0 rgba(31,38,135,0.18), 0 1.5px 8px 0 rgba(100,100,100,0.10);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        padding: 36px 24px 24px 24px;
+        max-width: 420px;
+        width: 100%;
+        text-align: center;
+        margin: 0 auto;
+        border: 1.5px solid rgba(200,200,200,0.18);
     }
+    .success-blur-icon {
+        width: 90px;
+        height: 90px;
+        margin-bottom: 18px;
+        filter: drop-shadow(0 0 0.5rem xz#1e3a1b) drop-shadow(0 0 1.5rem #dfdfdf55) drop-shadow(0 2px 8px rgba(32, 255, 117, 0.322));
+    }
+
+    .error-blur-icon {
+        width: 90px;
+        height: 90px;
+        margin-bottom: 18px;
+        filter: drop-shadow(0 0 0.5rem xz#be1e1e) drop-shadow(0 0 1.5rem #dfdfdf55) drop-shadow(0 2px 8px rgb(255, 1, 1));
+    }
+
     .success-blur-title {
-        font-size: 1.3rem;
+        font-size: 2.1rem;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: #4BB543;
+    }
+
+    .success-note {
+        font-size: 1.08Srem;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: #4BB543;
     }
     .success-blur-detail {
-        font-size: 0.98rem;
+        font-size: 1.08rem;
+        margin-bottom: 10px;
     }
-}
+    .success-blur-link {
+        color: #007bff;
+        text-decoration: underline;
+    }
+    .success-blur-link:hover {
+        color: #0056b3;
+    }
+    .success-blur-note {
+        font-size: 0.97rem;
+        color: #888;
+        margin-top: 6px;
+    }
+    .success-blur-contact {
+        font-size: 0.98rem;
+        color: #222;
+        margin-top: 10px;
+    }
+
+    .card-error {
+        color: #f52900;
+        margin-bottom: 12px;
+        font-size: 1rem;
+        text-align: center;
+    }
+    @media (max-width: 600px) {
+        .nonoffer-box { font-size: 12px !important; }
+        .offer-box { font-size: 12px !important; }
+        .success-blur-card {
+            padding: 18px 6px 18px 6px;
+            max-width: 98vw;
+        }
+        .success-blur-title {
+            font-size: 1.3rem;
+        }
+        .success-blur-detail {
+            font-size: 0.98rem;
+        }
+        #price .old-price { font-size: 1.4rem !important; }
+        #price .new-price .price-line { font-size: 1.9rem !important; }
+        #price .iva { font-size: 0.75rem !important; }
+    }
 </style>
 
 <script>
