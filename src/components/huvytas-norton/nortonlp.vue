@@ -7,14 +7,17 @@
                     <h1 id="title">Protege tus dispositivos contra fraudes digitales.</h1>
                     <img id="ImageDemo" src="../../assets/nortonmedia/imgdemo.png" alt="Image Demo" />
                 </div>
-                <div id="price">
-                    <h3>Norton 3 dispositivos (6 meses)</h3>
-                    <div class="price-container">
-                        <div class="old-price">
-                            $360.00<span class="iva">+IVA</span>
+                <div id="price" class="container mt-3">
+                    <h3 class="text-center mb-4">Norton 3 dispositivos (6 meses)</h3>
+                    <div class="row justify-content-center">
+                        <div class="col-5 text-center">
+                            <p class="mb-1 fw-bold">Precio normal:</p>
+                            <p class="text-muted mb-0">$360 MXN + IVA</p>
                         </div>
-                        <div class="new-price">
-                            <div class="price-line">$299.00<span class="iva">+IVA</span></div>
+                        <div class="col-5">
+                            <div class="offer-box text-center fw-bold">
+                                🔥 Oferta Especial:<br> $299 MXN + IVA
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -416,6 +419,14 @@
         to { opacity: 1; transform: scale(1); }
     }
 
+    .offer-box {
+        background: #ffcc00;   
+        color: #000;
+        padding: 15px;
+        border-radius: 10px;   
+        box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
     #price .price-container {
         display: flex;
         align-items: center;  
@@ -423,29 +434,6 @@
         margin-top: 6px;
         }
 
-
-    #price .old-price {
-        position: relative;
-        font-size: 1.9rem !important;  
-        color: #d32f2f;
-        opacity: 0.95;
-        font-weight: 700;
-        line-height: 1;
-    }
-
-
-    #price .old-price::before,
-    #price .old-price::after {
-        content: "";
-        position: absolute;
-        top: 50%;
-        left: 0;
-        width: 100%;
-        height: 3px;
-        background: #d32f2f;
-    }
-    #price .old-price::before { transform: rotate(18deg); }
-    #price .old-price::after  { transform: rotate(-18deg); }
 
 
     #price .new-price {
