@@ -7,14 +7,17 @@
                     <h1 id="title">Protege tus dispositivos contra fraudes digitales.</h1>
                     <img id="ImageDemo" src="../../assets/nortonmedia/imgdemo.png" alt="Image Demo" />
                 </div>
-                <div id="price">
-                    <h3>Norton 3 dispositivos (6 meses)</h3>
-                    <div class="price-container">
-                        <div class="old-price">
-                            $360.00<span class="iva">+IVA</span>
+                <div id="price" class="container mt-3">
+                    <h3 class="text-center mb-4">Norton 3 dispositivos (6 meses)</h3>
+                    <div class="row justify-content-center">
+                        <div class="col-5 text-center">
+                            <p class="mb-1 fw-bold">Precio normal:</p>
+                            <p class="text-muted mb-0">$360 MXN + IVA</p>
                         </div>
-                        <div class="new-price">
-                            <div class="price-line">$299.00<span class="iva">+IVA</span></div>
+                        <div class="col-5">
+                            <div class="offer-box text-center fw-bold">
+                                🔥 Oferta Especial:<br> $299 MXN + IVA
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -164,12 +167,12 @@
                         <img src="../../assets/nortonmedia/icons8-check.svg" alt="check success" class="success-blur-icon"/>
                         <h3 class="success-blur-title">¡Compra exitosa!</h3>
                         <p class="success-blur-detail">
+                            <span class="success-blur-note"> En breve recibiras un correo con el link para iniciar la descarga de tu licencia Norton</span><br /><br>
                             <span class="success-blur-note">Id de pago:</span><br>{{ paymentIntent }}<br>
                             <span class="success-blur-note">Id de producto:</span><br>{{ productId }}<br>
                             <span class="success-blur-note">Key de producto:</span><br>{{ cykadasKey }}<br>
                             <span class="success-note">Consulta tu nota de pago </span><a :href="receiptUrl" class="success-blur-link" target="_blank" rel="noopener" >aquí</a>
                         </p>
-                        <p class="success-blur-note">Nota: Toma una captura por si tienes algún problema</p>
                         <div class="success-blur-contact">
                             <p>Para factura, contáctanos en:<br><a href="mailto:facturacion@huvytas.com">facturacion@huvytas.com</a></p>
                             <p>Para soporte, contáctanos en:<br><a href="mailto:contacto@huvytas.com">contacto@huvytas.com</a></p>
@@ -416,6 +419,14 @@
         to { opacity: 1; transform: scale(1); }
     }
 
+    .offer-box {
+        background: #ffcc00;   
+        color: #000;
+        padding: 15px;
+        border-radius: 10px;   
+        box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
     #price .price-container {
         display: flex;
         align-items: center;  
@@ -423,29 +434,6 @@
         margin-top: 6px;
         }
 
-
-    #price .old-price {
-        position: relative;
-        font-size: 1.9rem !important;  
-        color: #d32f2f;
-        opacity: 0.95;
-        font-weight: 700;
-        line-height: 1;
-    }
-
-
-    #price .old-price::before,
-    #price .old-price::after {
-        content: "";
-        position: absolute;
-        top: 50%;
-        left: 0;
-        width: 100%;
-        height: 3px;
-        background: #d32f2f;
-    }
-    #price .old-price::before { transform: rotate(18deg); }
-    #price .old-price::after  { transform: rotate(-18deg); }
 
 
     #price .new-price {
