@@ -6,7 +6,7 @@ import TermsandConditions from '../components/terms-and-conditions/termsandcondi
 
 const routes = [
   { path: '/', component: Home, meta: { title: 'Home', icon: '/huvytas_logo.jpg' } },
-  { path: '/norton', component: NortonLP, meta: { title: 'Norton', icon: '/logo-page.png' } },
+  //{ path: '/norton', component: NortonLP, meta: { title: 'Norton', icon: '/logo-page.png' } },
   { path: '/fouryou', component: forULP, meta: { title: '4you', icon: '/Logo-4you.ico' } },
   { path: '/terms-and-conditions', component: TermsandConditions, meta: { title: 'Términos y Condiciones', icon: '/huvytas_logo.jpg' } }
 ]
