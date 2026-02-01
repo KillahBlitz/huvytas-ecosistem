@@ -28,7 +28,7 @@ export async function StripeConection(formdata, pay_target, stripe) {
     }
 
     const createIntentRes = await fetch(
-      `${import.meta.env.VITE_API_URL}/ForYouLambda`,
+      `${import.meta.env.VITE_API_URL}/FourYouLambda`,
       {
         method:  "POST",
         headers: { "Content-Type": "application/json" },
@@ -54,7 +54,7 @@ export async function StripeConection(formdata, pay_target, stripe) {
     }
 
     const createProdRes = await fetch(
-      `${import.meta.env.VITE_API_URL}/ForYouLambda`,
+      `${import.meta.env.VITE_API_URL}/FourYouLambda`,
       {
         method:  "POST",
         headers: { "Content-Type": "application/json" },
