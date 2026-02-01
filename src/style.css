@@ -2,3 +2,10 @@ body {
     font-family: 'Inter', Arial, Helvetica, sans-serif;
         font-weight: 700; 
 }
+body.norton {
+  font-family: 'Roboto', sans-serif;
+}
+
+body.forU {
+  font-family: 'Montserrat', sans-serif;
+}
