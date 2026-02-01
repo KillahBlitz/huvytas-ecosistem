@@ -80,18 +80,17 @@ input::-webkit-inner-spin-button {
   justify-content: space-between;
   align-items: center;
   flex-wrap: nowrap;
-  gap: 8px;
+  gap: 12px;
   padding: 6px;
   overflow: visible;
 }
 
 .containerb {
-  flex: 1 1 auto;
+  flex: 1 1 0;
+  min-width: 0;
   text-align: center;
   align-items: center;
   margin-top: 5px;
-  margin-left: 2px;
-  margin-right: 2px;
 }
 
 .benefit-item {
@@ -224,7 +223,7 @@ input::-webkit-inner-spin-button {
   #price h3 { font-size: 1rem; }
   .container h1 { font-size: 1.3em; }
   #ImageDemo { width: 85%; }
-  .benefits-container { gap: 6px; }
+  .benefits-container { gap: 10px; }
   .benefit-item { min-width: 0; }
 }
 
@@ -238,7 +237,7 @@ input::-webkit-inner-spin-button {
 #price .new-price {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   margin-left: 6px;
   min-width: 0;
@@ -251,6 +250,12 @@ input::-webkit-inner-spin-button {
   white-space: nowrap;
   color: var(--brand);
   letter-spacing: 0.2px;
+}
+
+#price .new-price .price-line .currency {
+  font-size: 0.5em;
+  font-weight: 600;
+  margin-right: 2px;
 }
 
 #price .new-price .price-note {

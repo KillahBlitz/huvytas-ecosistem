@@ -11,7 +11,7 @@
                     <h3>Una sola suscripción, hasta 5 miembros</h3>
                     <div class="price-container">
                         <div class="new-price">
-                            <div class="price-line">$215MXN/mensuales</div>
+                            <div class="price-line">${{ price }}<span class="currency">MXN</span>/mensuales</div>
                             <div class="price-note">sin IVA</div>
                         </div>
                     </div>
@@ -147,7 +147,7 @@
                             v-model="termsAccepted">
                         </div>
                         <div class="col-11">
-                            <p>Acepto los <a href="../../../public/Términos y Condiciones de Protección Norton.pdf" target="_blank" rel="noopener noreferrer">terminos y condiciones</a></p>
+                            <p>Acepto los <a href="/Terminos-y-Condiciones-Norton.pdf" target="_blank" rel="noopener noreferrer">terminos y condiciones</a></p>
                         </div>
                     </div>
                    <button 
@@ -178,6 +178,7 @@ export default {
   name: 'NortonLP',
   data() {
     return {
+      price: 215,
       form: {
         email: '',
         name: '',
@@ -270,7 +271,7 @@ export default {
             name: this.form.name,
             email: this.form.email,
             phone: this.form.number_phone,
-            amount: 3299,
+            amount: this.price * 100, // esto es porquestripe espera el amount en centavos
             currency: 'mxn',
         }
         const pay_target = {
@@ -282,7 +283,6 @@ export default {
 
         const result = await StripeConection(data, pay_target, this.stripe);
         
-        console.log(result);
       this.loading = false;
         }
   }
