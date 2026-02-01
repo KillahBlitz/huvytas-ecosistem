@@ -18,7 +18,7 @@ export async function StripeConection(formdata, pay_target, stripe) {
       type: pay_target.type || "card",
       card: pay_target.card,
       billing_details: {
-        name:  formdata.name,
+        name:  `${formdata.name} ${formdata.surname}`,
         email: formdata.email,
         phone: formdata.phone
       }
@@ -53,6 +53,9 @@ export async function StripeConection(formdata, pay_target, stripe) {
       return { ok: false, error: paymentIntent.status };
     }
 
+    const expirationDate = new Date();
+    expirationDate.setMonth(expirationDate.getMonth() + 1);
+
     const createProdRes = await fetch(
       `${import.meta.env.VITE_API_URL}/FourYouLambda`,
       {
@@ -60,7 +63,12 @@ export async function StripeConection(formdata, pay_target, stripe) {
         headers: { "Content-Type": "application/json" },
         body:    JSON.stringify({
           action:    "create_product",
-          intent_id: paymentIntent.id
+          intent_id: paymentIntent.id,
+          Name: formdata.name,
+          Surname: formdata.surname,
+          Email: formdata.email,
+          Phone: formdata.phone,
+          ExpirationDate: expirationDate.toISOString()
         })
       }
     );
@@ -81,7 +89,6 @@ export async function StripeConection(formdata, pay_target, stripe) {
     cykadasKey:    prodData.product.cykadas_key
 
     };
-
 
   } catch (err) {
     return { ok: false, error: err.message || String(err) };

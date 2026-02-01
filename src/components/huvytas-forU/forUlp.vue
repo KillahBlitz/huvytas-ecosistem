@@ -126,8 +126,18 @@
                          class="form-control input-custom" 
                          id="name" 
                          v-model="form.name" 
-                         placeholder="Nombre del beneficiario" 
-                         autocomplete="name"
+                         placeholder="Nombre" 
+                         autocomplete="given-name"
+                         required/>
+                    </div>
+                    <div class="mb-3 form-wrapper">
+                         <input 
+                         type="text" 
+                         class="form-control input-custom" 
+                         id="surname" 
+                         v-model="form.surname" 
+                         placeholder="Apellido" 
+                         autocomplete="family-name"
                          required/>
                     </div>
                     <div class="mb-3 form-wrapper">
@@ -212,6 +222,7 @@ export default {
       form: {
         email: '',
         name: '',
+        surname: '',
         number_phone: '',
       },
       termsAccepted: false,
@@ -234,6 +245,7 @@ export default {
       return (
         this.form.email &&
         this.form.name &&
+        this.form.surname &&
         this.form.number_phone &&
         this.termsAccepted
       )
@@ -304,6 +316,7 @@ export default {
 
         const data = {
             name: this.form.name,
+            surname: this.form.surname,
             email: this.form.email,
             phone: this.form.number_phone,
             amount: this.price * 100, 
@@ -334,3 +347,4 @@ export default {
   }
 }
 </script>
+
