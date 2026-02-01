@@ -1,0 +1,290 @@
+<template>
+    <div id="forULP">
+        <div id="template">
+            <img class="logo" src="../../assets/forUmedia/Logo-4you.png"/>
+            <div class="box" id="demostration">
+                <div class="container">
+                    <h1 id="title">Protege a tu familia en los<br/>momentos digitales que más importan.</h1>
+                    <img id="ImageDemo" src="../../assets/forUmedia/Banner-LP.jpg" />
+                </div>
+                <div id="price">
+                    <h3>Una sola suscripción, hasta 5 miembros</h3>
+                    <div class="price-container">
+                        <div class="new-price">
+                            <div class="price-line">$215MXN/mensuales</div>
+                            <div class="price-note">sin IVA</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="box" id="benefits">
+                <h2 class="fs-6 ms-2 mb-1"><b>4you te ofrece</b></h2>
+                <div class="benefits-container">
+                    <div class="containerb">
+                        <div class="benefit-item d-flex flex-column text-center justify-content-center align-items-center">
+                            <div class="circle-glow d-flex justify-content-center align-items-center mx-auto">
+                                <div class="circle-flow">
+                                    <img class="icon" src="../../assets/forUmedia/Icono-Control-parental.png" alt="Control parental avanzado" />
+                                </div>
+                            </div>
+                            <div class="text-benefit">
+                                <p>Control parental avanzado</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="containerb">
+                        <div class="benefit-item d-flex flex-column text-center justify-content-center align-items-center">
+                            <div class="circle-glow d-flex justify-content-center align-items-center mx-auto">
+                                <div class="circle-flow">
+                                    <img class="icon" src="../../assets/forUmedia/Icono-Monitoreo-de-identidad.png" alt="Monitoreo de identidad" />
+                                </div>
+                            </div>
+                            <div class="text-benefit">
+                                <p>Monitoreo de identidad</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="containerb">
+                        <div class="benefit-item d-flex flex-column text-center justify-content-center align-items-center">
+                            <div class="circle-glow d-flex justify-content-center align-items-center mx-auto">
+                                <div class="circle-flow">
+                                    <img class="icon" src="../../assets/forUmedia/Icono-Localización-y-borrado-remoto.png" alt="Localización y borrado remoto" />
+                                </div>
+                            </div>
+                            <div class="text-benefit">
+                                <p>Localización y borrado remoto</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="containerb">
+                        <div class="benefit-item d-flex flex-column text-center justify-content-center align-items-center">
+                            <div class="circle-glow d-flex justify-content-center align-items-center mx-auto">
+                                <div class="circle-flow">
+                                    <img class="icon" src="../../assets/forUmedia/Icono-Derecho-al-olvido.png" alt="Derecho al olvido" />
+                                </div>
+                            </div>
+                            <div class="text-benefit">
+                                <p>Derecho al olvido</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="containerb">
+                        <div class="benefit-item d-flex flex-column text-center justify-content-center align-items-center">
+                            <div class="circle-glow d-flex justify-content-center align-items-center mx-auto">
+                                <div class="circle-flow">
+                                    <img class="icon" src="../../assets/forUmedia/Icono-Asesoria-24-7.png" alt="Asesoría 24/7" />
+                                </div>
+                            </div>
+                            <div class="text-benefit">
+                                <p>Asesoría 24/7</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id='card-element' class="mt-0">
+                <form class="p-3" @submit.prevent="InitStripe()">
+                    <div class="mb-3 form-wrapper">
+                        <input 
+                        type="text" 
+                        class="form-control input-custom" 
+                        id="number_phone"
+                        maxlength="10" 
+                        v-model="form.number_phone" 
+                        placeholder="Número de teléfono"
+                        inputmode="numeric"
+                        autocomplete="tel"
+                        @input="maskphone"
+                        required
+                        />
+                    </div>
+                    <div class="mb-3 form-wrapper">
+                         <input 
+                         type="email" 
+                         class="form-control input-custom" 
+                         id="email" 
+                         v-model="form.email" 
+                         placeholder="Correo electrónico" 
+                         autocomplete="email"
+                         required/>
+                    </div>
+                    <div class="mb-3 form-wrapper">
+                         <input 
+                         type="text" 
+                         class="form-control input-custom" 
+                         id="name" 
+                         v-model="form.name" 
+                         placeholder="Nombre del beneficiario" 
+                         autocomplete="name"
+                         required/>
+                    </div>
+                    <div class="mb-3 form-wrapper">
+                        <div class="input-group input-custom-group">
+                            <span class="input-custom input-group-text card-icon" id="card-addon">
+                                <img src="../../assets/forUmedia/credit-card-outline.svg" width="34" height="22" alt="Tarjeta" />
+                            </span>
+                            <div id="card-number" class="form-control input-custom" ></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <div class="input-flow">
+                                <div id="card-expiry" class="form-control input-custom"></div>                         
+                            </div>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <div class="input-flow">
+                                <div id="card-cvc" class="form-control input-custom"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row ms-1">
+                        <div class="col-1">
+                            <input
+                            type="checkbox"
+                            class="form-check-input"
+                            id="termsCheck" 
+                            v-model="termsAccepted">
+                        </div>
+                        <div class="col-11">
+                            <p>Acepto los <a href="../../../public/Términos y Condiciones de Protección Norton.pdf" target="_blank" rel="noopener noreferrer">terminos y condiciones</a></p>
+                        </div>
+                    </div>
+                   <button 
+                    type="submit" 
+                    class="btn w-100 fw-bold confirm-btn"
+                    :disabled="!isFormValid || loading"
+                    >
+                        {{ loading ? 'Procesando...' : 'Suscribirse' }}
+                    </button>
+                </form>
+
+
+                
+            </div>
+            <div>
+                <footer></footer>
+            </div> 
+        </div>
+    </div>
+</template>
+<style scoped src="./forUlp.css"></style>
+
+<script>
+import { loadStripe } from '@stripe/stripe-js';
+import { StripeConection } from './forUlogic.js';
+
+export default {
+  name: 'NortonLP',
+  data() {
+    return {
+      form: {
+        email: '',
+        name: '',
+        number_phone: '',
+      },
+      termsAccepted: false,
+      loading: false,
+      orderId: null,
+      stripe: null,
+      elements: null,
+      elNumber: null,
+      elExpiry: null,
+            elCvc: null
+    }
+  },
+  computed: {
+    isFormValid() {
+      return (
+        this.form.email &&
+        this.form.name &&
+        this.form.number_phone &&
+        this.termsAccepted
+      )
+    }
+  },
+  async mounted() {
+        const stripeKey = import.meta.env.VITE_PK_KEY_STRIPE;
+        if (!stripeKey) {
+            console.warn('Missing Stripe public key (VITE_PK_KEY_STRIPE). Skipping Stripe init.');
+            return;
+        }
+        this.stripe = await loadStripe(stripeKey);
+        this.elements = this.stripe.elements();
+
+    const style = {
+      base: {
+        color: '#32325d',
+        fontFamily: '"Helvetica Neue", Helvetica, sans-serif',
+        fontSmoothing: 'antialiased',
+        fontSize: '16px',
+        '::placeholder': {
+          color: '#aab7c4'
+        }
+      },
+      invalid: {
+        color: '#fa755a',
+        iconColor: '#fa755a'
+      }
+    };
+
+    this.elNumber = this.elements.create('cardNumber', { style });
+    this.elNumber.mount('#card-number');
+
+    this.elExpiry = this.elements.create('cardExpiry', { style });
+    this.elExpiry.mount('#card-expiry');
+
+    this.elCvc = this.elements.create('cardCvc', { style });
+    this.elCvc.mount('#card-cvc');
+
+    const numberWrapper = this.$el.querySelector('.input-custom-group')
+    const expiryWrapper = this.$el.querySelector('#card-expiry').parentElement
+    const cvcWrapper = this.$el.querySelector('#card-cvc').parentElement    
+
+    this.elNumber.on('focus', () => numberWrapper.classList.add('is-focused'))
+    this.elNumber.on('blur',  () => numberWrapper.classList.remove('is-focused'))
+
+    this.elExpiry.on('focus', () => expiryWrapper.classList.add('is-focused'))
+    this.elExpiry.on('blur',  () => expiryWrapper.classList.remove('is-focused'))
+
+    this.elCvc.on('focus', () => cvcWrapper.classList.add('is-focused'))
+    this.elCvc.on('blur',  () => cvcWrapper.classList.remove('is-focused'))
+  },
+  methods: {
+    maskphone(e) {
+      let value = e.target.value.replace(/\D/g, "");
+      value = value.slice(0, 10);
+      e.target.value = value;
+      this.form.number_phone = value;
+    },
+    async InitStripe() {
+
+        if (!this.isFormValid) {
+            alert("Por favor, completa todos los campos y acepta los términos.");
+            return;
+        }
+
+        this.loading = true;
+
+        const data = {
+            name: this.form.name,
+            email: this.form.email,
+            phone: this.form.number_phone,
+            amount: 3299,
+            currency: 'mxn',
+        }
+        const pay_target = {
+            type: 'card',
+            card: this.elNumber,
+            elExpiry: this.elExpiry,
+            elCvc: this.elCvc
+        }
+
+        const result = await StripeConection(data, pay_target, this.stripe);
+        
+        console.log(result);
+      this.loading = false;
+        }
+  }
+}
+</script>
