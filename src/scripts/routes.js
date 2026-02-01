@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import Home from '../components/huvytas-home/huvytashome.vue'
 import NortonLP from '../components/huvytas-norton/nortonlp.vue'
-import forULP from '../components/huvytas-forU/forulp.vue'
+import forULP from '../components/huvytas-forU/forUlp.vue'
 import TermsandConditions from '../components/terms-and-conditions/termsandconditions.vue'
 
 const routes = [
