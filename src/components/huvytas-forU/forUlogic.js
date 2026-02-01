@@ -14,7 +14,6 @@ function humanMessageFromStripeError(error) {
 
 export async function StripeConection(formdata, pay_target, stripe) {
   try {
-    //  crea PaymentMethod
     const { error: pmError, paymentMethod } = await stripe.createPaymentMethod({
       type: pay_target.type || "card",
       card: pay_target.card,
@@ -28,13 +27,12 @@ export async function StripeConection(formdata, pay_target, stripe) {
       return { ok: false, error: humanMessageFromStripeError(pmError) };
     }
 
-    //  crea PaymentIntent en  Lambda
     const createIntentRes = await fetch(
-      `${import.meta.env.VITE_API_URL}/NortonLambda`,
+      `${import.meta.env.VITE_API_URL}/FourYouLambda`,
       {
         method:  "POST",
         headers: { "Content-Type": "application/json" },
-        body:    JSON.stringify({ payment_method_id: paymentMethod.id })
+        body:    JSON.stringify({ payment_method_id: paymentMethod.id, amount: formdata.amount})
       }
     );
     if (!createIntentRes.ok) {
@@ -46,7 +44,6 @@ export async function StripeConection(formdata, pay_target, stripe) {
       return { ok: false, error: intentData.error || "No client_secret returned" };
     }
 
-    // Confirma el pago en stripejs
     const { error: confirmError, paymentIntent } =
       await stripe.confirmCardPayment(intentData.client_secret);
     if (confirmError) {
@@ -56,9 +53,8 @@ export async function StripeConection(formdata, pay_target, stripe) {
       return { ok: false, error: paymentIntent.status };
     }
 
-    //  Crea el producto y envia a la cykadas
     const createProdRes = await fetch(
-      `${import.meta.env.VITE_API_URL}/NortonLambda`,
+      `${import.meta.env.VITE_API_URL}/FourYouLambda`,
       {
         method:  "POST",
         headers: { "Content-Type": "application/json" },
@@ -77,13 +73,12 @@ export async function StripeConection(formdata, pay_target, stripe) {
       return { ok: false, error: prodData.error };
     }
 
-    // exito devuelve pago y producto
     return {
     ok: true,
-    paymentIntent: prodData.payment.payment_id,     // ID del cargo Stripe
-    receiptUrl:    prodData.payment.receipt_url,     // URL del recibo
-    productId:     prodData.product.product_id,      // ID de producto CyKadas
-    cykadasKey:    prodData.product.cykadas_key     // Licencia CyKadas
+    paymentIntent: prodData.payment.payment_id,
+    receiptUrl:    prodData.payment.receipt_url,
+    productId:     prodData.product.product_id,
+    cykadasKey:    prodData.product.cykadas_key
 
     };
 
