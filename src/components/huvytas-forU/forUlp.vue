@@ -175,7 +175,7 @@ import { loadStripe } from '@stripe/stripe-js';
 import { StripeConection } from './forUlogic.js';
 
 export default {
-  name: 'NortonLP',
+  name: 'FourYouLP',
   data() {
     return {
       price: 215,
@@ -271,7 +271,7 @@ export default {
             name: this.form.name,
             email: this.form.email,
             phone: this.form.number_phone,
-            amount: this.price * 100, // esto es porquestripe espera el amount en centavos
+            amount: this.price * 100, 
             currency: 'mxn',
         }
         const pay_target = {
