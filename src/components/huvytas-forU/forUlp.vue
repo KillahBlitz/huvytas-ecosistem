@@ -1,11 +1,11 @@
 <template>
     <div id="forULP">
         <div id="template">
-            <img class="logo" src="../../assets/forUmedia/Logo-4you.png"/>
+            <img class="logo" src="../../assets/forUmedia/Logo4you.png"/>
             <div class="box" id="demostration">
                 <div class="container">
                     <h1 id="title">Protege a tu familia en los<br/>momentos digitales que más importan.</h1>
-                    <img id="ImageDemo" src="../../assets/forUmedia/Banner-LP.jpg" />
+                    <img id="ImageDemo" src="../../assets/forUmedia/BannerLP.jpg" />
                 </div>
                 <div id="price">
                     <h3>Una sola suscripción, hasta 5 miembros</h3>
@@ -24,7 +24,7 @@
                         <div class="benefit-item d-flex flex-column text-center justify-content-center align-items-center">
                             <div class="circle-glow d-flex justify-content-center align-items-center mx-auto">
                                 <div class="circle-flow">
-                                    <img class="icon" src="../../assets/forUmedia/Icono-Control-parental.png" alt="Control parental avanzado" />
+                                    <img class="icon" src="../../assets/forUmedia/ParentalControlIcon.png" alt="Control parental avanzado" />
                                 </div>
                             </div>
                             <div class="text-benefit">
@@ -36,7 +36,7 @@
                         <div class="benefit-item d-flex flex-column text-center justify-content-center align-items-center">
                             <div class="circle-glow d-flex justify-content-center align-items-center mx-auto">
                                 <div class="circle-flow">
-                                    <img class="icon" src="../../assets/forUmedia/Icono-Monitoreo-de-identidad.png" alt="Monitoreo de identidad" />
+                                    <img class="icon" src="../../assets/forUmedia/IdentityMonitoringIcon.png" alt="Monitoreo de identidad" />
                                 </div>
                             </div>
                             <div class="text-benefit">
@@ -48,7 +48,7 @@
                         <div class="benefit-item d-flex flex-column text-center justify-content-center align-items-center">
                             <div class="circle-glow d-flex justify-content-center align-items-center mx-auto">
                                 <div class="circle-flow">
-                                    <img class="icon" src="../../assets/forUmedia/Icono-Localización-y-borrado-remoto.png" alt="Localización y borrado remoto" />
+                                    <img class="icon" src="../../assets/forUmedia/RemoteEraseIcon.png" alt="Localización y borrado remoto" />
                                 </div>
                             </div>
                             <div class="text-benefit">
@@ -60,7 +60,7 @@
                         <div class="benefit-item d-flex flex-column text-center justify-content-center align-items-center">
                             <div class="circle-glow d-flex justify-content-center align-items-center mx-auto">
                                 <div class="circle-flow">
-                                    <img class="icon" src="../../assets/forUmedia/Icono-Derecho-al-olvido.png" alt="Derecho al olvido" />
+                                    <img class="icon" src="../../assets/forUmedia/RightToBeForgottenIcon.png" alt="Derecho al olvido" />
                                 </div>
                             </div>
                             <div class="text-benefit">
@@ -72,7 +72,7 @@
                         <div class="benefit-item d-flex flex-column text-center justify-content-center align-items-center">
                             <div class="circle-glow d-flex justify-content-center align-items-center mx-auto">
                                 <div class="circle-flow">
-                                    <img class="icon" src="../../assets/forUmedia/Icono-Asesoria-24-7.png" alt="Asesoría 24/7" />
+                                    <img class="icon" src="../../assets/forUmedia/consultingIcon.png" alt="Asesoría 24/7" />
                                 </div>
                             </div>
                             <div class="text-benefit">
