@@ -103,15 +103,13 @@ export async function StripeConection(formdata, pay_target, stripe) {
     }
 
     return {
-    ok: true,
-    paymentIntent: prodData.payment.payment_id,
-    receiptUrl:    prodData.payment.receipt_url,
-    productId:     prodData.product.product_id,
-    cykadasKey:    prodData.product.cykadas_key
-
+      ok: true,
+      paymentId: prodData.payment.payment_id,
+      receiptUrl: prodData.payment.receipt_url
     };
 
   } catch (err) {
-    return { ok: false, error: err.message || String(err) };
+    console.error("StripeConection error:", err);
+    return { ok: false, error: "Hubo un problema de nuestra parte. Contacta a soporte." };
   }
 }

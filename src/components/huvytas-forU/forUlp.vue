@@ -190,7 +190,7 @@
                      <div class="success-blur-card">
                         <img src="../../assets/nortonmedia/icons8-check.svg" alt="check success" class="success-blur-icon"/>
                         <h3 class="success-blur-title">¡Compra exitosa!</h3>
-                        <p class="success-blur-detail"><!-- cambiar por las recibidas de 4you-->
+                        <p class="success-blur-detail">
                             <span class="success-blur-note"> En breve recibiras un correo con el link para iniciar la descarga de tu licencia Norton</span><br /><br>
                             <span class="success-blur-note">Id de pago:</span><br>{{ paymentIntent }}<br>
                             <span class="success-blur-note">Id de producto:</span><br>{{ productId }}<br>
@@ -231,11 +231,8 @@ export default {
       },
       termsAccepted: false,
       loading: false,
-      orderId: null,
       paymentError: null,
-      paymentIntent: null,
-      productId: null,
-      cykadasKey: null,
+      paymentId: null,
       receiptUrl: null,
       stripe: null,
       elements: null,
@@ -336,12 +333,8 @@ export default {
         const result = await StripeConection(data, pay_target, this.stripe);
 
         if (result.ok) {
-            this.orderId = result.paymentIntent;
-            this.paymentIntent = result.paymentIntent; 
-            this.productId = result.productId;
-            this.cykadasKey = result.cykadasKey;
+            this.paymentId = result.paymentId;
             this.receiptUrl = result.receiptUrl;
-            this.paymentError = null;
         } else {
             this.paymentError = result.error || true;
         }
