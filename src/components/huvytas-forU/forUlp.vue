@@ -88,11 +88,11 @@
                 </div>
             </div>
             <div id='card-element' class="mt-0">
-                <div v-if="!orderId">
+                <div v-if="!paymentId">
                      <div v-if="paymentError" class="success-blur-container mt-4" @click="paymentError = null">
                         <div class="success-blur-card" @click.stop>
                             <img src="../../assets/nortonmedia/icons8-cancel-50.svg" alt="cross out error" class="error-blur-icon"/>
-                            <p class="success-blur-note">{{ typeof paymentError === 'string' ? paymentError : 'Hubo un error al realizar la compra, inténtelo más tarde' }}</p>
+                            <p class="success-blur-note">{{ 'Hubo un error al realizar la compra, inténtelo más tarde' }}</p>
                             <div class="success-blur-contact">
                                 <p>Para soporte, contáctanos en:<br>
                                 <a href="mailto:contacto@huvytas.com">contacto@huvytas.com</a>
@@ -192,9 +192,7 @@
                         <h3 class="success-blur-title">¡Compra exitosa!</h3>
                         <p class="success-blur-detail">
                             <span class="success-blur-note"> En breve recibiras un correo con el link para iniciar la descarga de tu licencia Norton</span><br /><br>
-                            <span class="success-blur-note">Id de pago:</span><br>{{ paymentIntent }}<br>
-                            <span class="success-blur-note">Id de producto:</span><br>{{ productId }}<br>
-                            <span class="success-blur-note">Key de producto:</span><br>{{ cykadasKey }}<br>
+                            <span class="success-blur-note">Id de pago:</span><br>{{ paymentId }}<br>
                             <span class="success-note">Consulta tu nota de pago </span><a :href="receiptUrl" class="success-blur-link" target="_blank" rel="noopener" >aquí</a>
                         </p>
                         <div class="success-blur-contact">

@@ -109,7 +109,6 @@ export async function StripeConection(formdata, pay_target, stripe) {
     };
 
   } catch (err) {
-    console.error("StripeConection error:", err);
-    return { ok: false, error: "Hubo un problema de nuestra parte. Contacta a soporte." };
+    return { ok: false, error: err.message || String(err) };
   }
 }
