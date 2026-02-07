@@ -4,21 +4,26 @@
             <img class="logo" src="../../assets/forUmedia/Logo4you.png"/>
             <div class="box" id="demostration">
                 <div class="container">
-                    <h1 id="title">Protege a tu familia en los<br/>momentos digitales que más importan.</h1>
+                    <h1 id="title">La forma mas facil de<br/>proteger a tu familia en internet.</h1>
+                    <p class="subtitle">Una sola suite con multiples servicios de ciberseguridad</p>
                     <img id="ImageDemo" src="../../assets/forUmedia/BannerLP.jpg" />
                 </div>
-                <div id="price">
-                    <h3>Una sola suscripción, hasta 5 miembros</h3>
-                    <div class="price-container">
-                        <div class="new-price">
-                            <div class="price-line">${{ price }}<span class="currency">MXN</span>/mensuales</div>
-                            <div class="price-note">sin IVA</div>
+                <div id="price" class="container mt-3">
+                    <h3 class="text-center mb-2"> Protege hasta 10 dispositivos por mes</h3>
+                    <div class="row justify-content-center mt-4">
+                        <div class="col-5 nonoffer-box text-center fw-bold">
+                            <div>Precio normal: $315 MXN</div>
+                            <div class="iva-note">(IVA incluido)</div>
+                        </div>
+                        <div class="col-5 offer-box text-center fw-bold">
+                            <div>🔥Oferta Especial: $250 MXN</div>
+                            <div class="iva-note">(IVA incluido)</div>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="box" id="benefits">
-                <h2 class="fs-6 ms-2 mb-1"><b>4you te ofrece</b></h2>
+                <h2 class="fs-6 ms-2 mb-1"><b>  Beneficios</b></h2>
                 <div class="benefits-container">
                     <div class="containerb">
                         <div class="benefit-item d-flex flex-column text-center justify-content-center align-items-center">
@@ -84,10 +89,10 @@
             </div>
             <div id='card-element' class="mt-0">
                 <div v-if="!orderId">
-                     <div v-if="paymentError === true" class="success-blur-container mt-4">
-                        <div class="success-blur-card">
+                     <div v-if="paymentError" class="success-blur-container mt-4" @click="paymentError = null">
+                        <div class="success-blur-card" @click.stop>
                             <img src="../../assets/nortonmedia/icons8-cancel-50.svg" alt="cross out error" class="error-blur-icon"/>
-                            <p class="success-blur-note">Hubo un error al realizar la compra, inténtelo más tarde</p>
+                            <p class="success-blur-note">{{ typeof paymentError === 'string' ? paymentError : 'Hubo un error al realizar la compra, inténtelo más tarde' }}</p>
                             <div class="success-blur-contact">
                                 <p>Para soporte, contáctanos en:<br>
                                 <a href="mailto:contacto@huvytas.com">contacto@huvytas.com</a>
@@ -172,7 +177,6 @@
                             <p>Acepto los <a href="/Terminos-y-Condiciones-Norton.pdf" target="_blank" rel="noopener noreferrer">terminos y condiciones</a></p>
                         </div>
                     </div>
-                    <div v-if="paymentError && paymentError != true " class="card-error">{{ paymentError }}</div>
                    <button 
                     type="submit" 
                     class="btn w-100 fw-bold confirm-btn"
@@ -186,7 +190,7 @@
                      <div class="success-blur-card">
                         <img src="../../assets/nortonmedia/icons8-check.svg" alt="check success" class="success-blur-icon"/>
                         <h3 class="success-blur-title">¡Compra exitosa!</h3>
-                        <p class="success-blur-detail">
+                        <p class="success-blur-detail"><!-- cambiar por las recibidas de 4you-->
                             <span class="success-blur-note"> En breve recibiras un correo con el link para iniciar la descarga de tu licencia Norton</span><br /><br>
                             <span class="success-blur-note">Id de pago:</span><br>{{ paymentIntent }}<br>
                             <span class="success-blur-note">Id de producto:</span><br>{{ productId }}<br>
@@ -331,15 +335,15 @@ export default {
 
         const result = await StripeConection(data, pay_target, this.stripe);
 
-        if (result.success) {
-            this.orderId = result.id;
-            this.paymentIntent = result.stripe_payment_id;
-            this.productId = result.metadata?.product_id;
-            this.cykadasKey = result.metadata?.cykadas_key;
-            this.receiptUrl = result.receipt_url;
+        if (result.ok) {
+            this.orderId = result.paymentIntent;
+            this.paymentIntent = result.paymentIntent; 
+            this.productId = result.productId;
+            this.cykadasKey = result.cykadasKey;
+            this.receiptUrl = result.receiptUrl;
             this.paymentError = null;
         } else {
-            this.paymentError = result.msg || true;
+            this.paymentError = result.error || true;
         }
 
       this.loading = false;
