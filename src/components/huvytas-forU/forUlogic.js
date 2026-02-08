@@ -1,15 +1,32 @@
-
 const DECLINE_MESSAGES = {
   generic_decline: "La tarjeta fue rechazada por el banco emisor.",
   insufficient_funds: "Fondos insuficientes en la tarjeta.",
   lost_card: "La tarjeta está reportada como extraviada.",
   stolen_card: "La tarjeta está reportada como robada.",
-  do_not_honor: "El banco emisor no aprobó la transacción.",
-  transaction_not_allowed: "La transacción no está permitida por el emisor.",
+  expired_card: "La tarjeta ha expirado.",
+  incorrect_cvc: "El código de seguridad (CVC) es incorrecto.",
+  processing_error: "Ocurrió un error de procesamiento, intenta de nuevo.",
+  incorrect_number: "El número de la tarjeta es incorrecto.",
+  card_velocity_exceeded: "Se excedió el límite de intentos permitidos.",
 };
 
-function humanMessageFromStripeError(error) {
-    return error
+export function humanMessageFromStripeError(error) {
+    if (!error) return null;
+
+    if (error.decline_code && DECLINE_MESSAGES[error.decline_code]) {
+        return DECLINE_MESSAGES[error.decline_code];
+    }
+
+    if (typeof error === 'string') {
+        const clean = error.replace(/^Request\s+\w+:\s*/, '');
+        return clean;
+    }
+
+    if (error.message) {
+        const clean = error.message.replace(/^Request\s+\w+:\s*/, '');
+        return clean;
+    }
+    return true;
 }
 
 export async function StripeConection(formdata, pay_target, stripe) {
@@ -81,13 +98,14 @@ export async function StripeConection(formdata, pay_target, stripe) {
       return { ok: false, error: prodData.error };
     }
 
-    return {
-    ok: true,
-    paymentIntent: prodData.payment.payment_id,
-    receiptUrl:    prodData.payment.receipt_url,
-    productId:     prodData.product.product_id,
-    cykadasKey:    prodData.product.cykadas_key
+    if (!prodData.payment) {
+      return { ok: false, error: "Hubo un problema de nuestra parte. Contacta a soporte." };
+    }
 
+    return {
+      ok: true,
+      paymentId: prodData.payment.payment_id,
+      receiptUrl: prodData.payment.receipt_url
     };
 
   } catch (err) {
