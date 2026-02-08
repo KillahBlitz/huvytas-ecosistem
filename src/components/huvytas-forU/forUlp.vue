@@ -92,7 +92,7 @@
                      <div v-if="paymentError" class="success-blur-container mt-4" @click="paymentError = null">
                         <div class="success-blur-card" @click.stop>
                             <img src="../../assets/nortonmedia/icons8-cancel-50.svg" alt="cross out error" class="error-blur-icon"/>
-                            <p class="success-blur-note">{{ 'Hubo un error al realizar la compra, inténtelo más tarde' }}</p>
+                            <p class="success-blur-note">{{ typeof paymentError === 'string' ? paymentError : 'Hubo un error al realizar la compra, inténtelo más tarde' }}</p>
                             <div class="success-blur-contact">
                                 <p>Para soporte, contáctanos en:<br>
                                 <a href="mailto:contacto@huvytas.com">contacto@huvytas.com</a>
@@ -174,7 +174,7 @@
                             v-model="termsAccepted">
                         </div>
                         <div class="col-11">
-                            <p>Acepto los <a href="/Terminos-y-Condiciones-Norton.pdf" target="_blank" rel="noopener noreferrer">terminos y condiciones</a></p>
+                            <p>Acepto los <a href="https://4you.demo.onlineassist.me/suite/#/terms" target="_blank" rel="noopener noreferrer">terminos y condiciones</a></p>
                         </div>
                     </div>
                    <button 
@@ -188,12 +188,13 @@
                 </div>
                 <div v-else class="success-blur-container mt-4">
                      <div class="success-blur-card">
-                        <img src="../../assets/nortonmedia/icons8-check.svg" alt="check success" class="success-blur-icon"/>
+                        <img src="../../assets/forUmedia/icons8-check.svg" alt="check success" class="success-blur-icon"/>
                         <h3 class="success-blur-title">¡Compra exitosa!</h3>
                         <p class="success-blur-detail">
-                            <span class="success-blur-note"> En breve recibiras un correo con el link para iniciar la descarga de tu licencia Norton</span><br /><br>
-                            <span class="success-blur-note">Id de pago:</span><br>{{ paymentId }}<br>
-                            <span class="success-note">Consulta tu nota de pago </span><a :href="receiptUrl" class="success-blur-link" target="_blank" rel="noopener" >aquí</a>
+                            <span class="success-blur-note"> En breve recibiras un correo con el link para iniciar la descarga de tu licencia </span><br />
+                            <span class="success-blur-note">Te recomendamos tomar una captura de pantalla de esta confirmación para cualquier aclaración futura.</span><br />
+                            <span class="success-blur-note payment-id-label">Id de pago: </span>{{ paymentId }}<br>
+                            <span class="success-note">Consulta tu nota de pago </span><a :href="receiptUrl" class="success-blur-link" target="_blank" rel="noopener" > aquí</a>
                         </p>
                         <div class="success-blur-contact">
                             <p>Para factura, contáctanos en:<br><a href="mailto:facturacion@huvytas.com">facturacion@huvytas.com</a></p>
@@ -220,7 +221,7 @@ export default {
   name: 'FourYouLP',
   data() {
     return {
-      price: 215,
+      price: 250,
       form: {
         email: '',
         name: '',

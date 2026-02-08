@@ -98,7 +98,7 @@ export async function StripeConection(formdata, pay_target, stripe) {
       return { ok: false, error: prodData.error };
     }
 
-    if (!prodData.payment || !prodData.product) {
+    if (!prodData.payment) {
       return { ok: false, error: "Hubo un problema de nuestra parte. Contacta a soporte." };
     }
 
