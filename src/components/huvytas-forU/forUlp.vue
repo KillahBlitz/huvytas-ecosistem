@@ -12,11 +12,13 @@
                     <h3 class="text-center mb-2"> Protege hasta 10 dispositivos por mes</h3>
                     <div class="row justify-content-center mt-4">
                         <div class="col-5 nonoffer-box text-center fw-bold">
-                            <div>Precio normal: $315 MXN</div>
+                            <div>Precio normal:</div>
+                            <div class="price-amount">{{ priceConfig.normalDisplay }}</div>
                             <div class="iva-note">(IVA incluido)</div>
                         </div>
                         <div class="col-5 offer-box text-center fw-bold">
-                            <div>🔥Oferta Especial: $250 MXN</div>
+                            <div>🔥Oferta Especial:</div>
+                            <div class="price-amount">{{ priceConfig.offerDisplay }}</div>
                             <div class="iva-note">(IVA incluido)</div>
                         </div>
                     </div>
@@ -25,63 +27,15 @@
             <div class="box" id="benefits">
                 <h2 class="fs-6 ms-2 mb-1"><b>  Beneficios</b></h2>
                 <div class="benefits-container">
-                    <div class="containerb">
+                    <div v-for="benefit in benefits" :key="benefit.id" class="containerb">
                         <div class="benefit-item d-flex flex-column text-center justify-content-center align-items-center">
                             <div class="circle-glow d-flex justify-content-center align-items-center mx-auto">
                                 <div class="circle-flow">
-                                    <img class="icon" src="../../assets/forUmedia/ParentalControlIcon.png" alt="Control parental avanzado" />
+                                    <img class="icon" :src="benefit.icon" :alt="benefit.text" />
                                 </div>
                             </div>
                             <div class="text-benefit">
-                                <p>Control parental avanzado</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="containerb">
-                        <div class="benefit-item d-flex flex-column text-center justify-content-center align-items-center">
-                            <div class="circle-glow d-flex justify-content-center align-items-center mx-auto">
-                                <div class="circle-flow">
-                                    <img class="icon" src="../../assets/forUmedia/IdentityMonitoringIcon.png" alt="Monitoreo de identidad" />
-                                </div>
-                            </div>
-                            <div class="text-benefit">
-                                <p>Monitoreo de identidad</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="containerb">
-                        <div class="benefit-item d-flex flex-column text-center justify-content-center align-items-center">
-                            <div class="circle-glow d-flex justify-content-center align-items-center mx-auto">
-                                <div class="circle-flow">
-                                    <img class="icon" src="../../assets/forUmedia/RemoteEraseIcon.png" alt="Localización y borrado remoto" />
-                                </div>
-                            </div>
-                            <div class="text-benefit">
-                                <p>Localización y borrado remoto</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="containerb">
-                        <div class="benefit-item d-flex flex-column text-center justify-content-center align-items-center">
-                            <div class="circle-glow d-flex justify-content-center align-items-center mx-auto">
-                                <div class="circle-flow">
-                                    <img class="icon" src="../../assets/forUmedia/RightToBeForgottenIcon.png" alt="Derecho al olvido" />
-                                </div>
-                            </div>
-                            <div class="text-benefit">
-                                <p>Derecho al olvido</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="containerb">
-                        <div class="benefit-item d-flex flex-column text-center justify-content-center align-items-center">
-                            <div class="circle-glow d-flex justify-content-center align-items-center mx-auto">
-                                <div class="circle-flow">
-                                    <img class="icon" src="../../assets/forUmedia/consultingIcon.png" alt="Asesoría 24/7" />
-                                </div>
-                            </div>
-                            <div class="text-benefit">
-                                <p>Asesoría 24/7</p>
+                                <p>{{ benefit.text }}</p>
                             </div>
                         </div>
                     </div>
@@ -191,7 +145,7 @@
                         <img src="../../assets/forUmedia/icons8-check.svg" alt="check success" class="success-blur-icon"/>
                         <h3 class="success-blur-title">¡Compra exitosa!</h3>
                         <p class="success-blur-detail">
-                            <span class="success-blur-note"> En breve recibiras un correo con el link para iniciar la descarga de tu licencia </span><br />
+                            <span class="success-blur-note"> En breve recibiras un correo con información para activar tu producto </span><br />
                             <span class="success-blur-note">Te recomendamos tomar una captura de pantalla de esta confirmación para cualquier aclaración futura.</span><br />
                             <span class="success-blur-note payment-id-label">Id de pago: </span>{{ paymentId }}<br>
                             <span class="success-note">Consulta tu nota de pago </span><a :href="receiptUrl" class="success-blur-link" target="_blank" rel="noopener" > aquí</a>
@@ -217,11 +171,63 @@
 import { loadStripe } from '@stripe/stripe-js';
 import { StripeConection } from './forUlogic.js';
 
+const PRICE_CONFIG = {
+  amount: 250,
+  normalDisplay: '$315 MXN',
+  offerDisplay: '$250 MXN',
+  currency: 'mxn'
+};
+
+const STRIPE_STYLE = {
+  base: {
+    color: '#32325d',
+    fontFamily: '"Helvetica Neue", Helvetica, sans-serif',
+    fontSmoothing: 'antialiased',
+    fontSize: '16px',
+    '::placeholder': {
+      color: '#aab7c4'
+    }
+  },
+  invalid: {
+    color: '#fa755a',
+    iconColor: '#fa755a'
+  }
+};
+
+const BENEFITS = [
+  { 
+    id: 1, 
+    icon: new URL('../../assets/forUmedia/ParentalControlIcon.png', import.meta.url).href,
+    text: 'Control parental avanzado' 
+  },
+  { 
+    id: 2, 
+    icon: new URL('../../assets/forUmedia/IdentityMonitoringIcon.png', import.meta.url).href,
+    text: 'Monitoreo de identidad' 
+  },
+  { 
+    id: 3, 
+    icon: new URL('../../assets/forUmedia/RemoteEraseIcon.png', import.meta.url).href,
+    text: 'Localización y borrado remoto' 
+  },
+  { 
+    id: 4, 
+    icon: new URL('../../assets/forUmedia/RightToBeForgottenIcon.png', import.meta.url).href,
+    text: 'Derecho al olvido' 
+  },
+  { 
+    id: 5, 
+    icon: new URL('../../assets/forUmedia/consultingIcon.png', import.meta.url).href,
+    text: 'Asesoría 24/7' 
+  }
+];
+
 export default {
   name: 'FourYouLP',
   data() {
     return {
-      price: 250,
+      priceConfig: PRICE_CONFIG,
+      benefits: BENEFITS,
       form: {
         email: '',
         name: '',
@@ -237,7 +243,7 @@ export default {
       elements: null,
       elNumber: null,
       elExpiry: null,
-            elCvc: null
+      elCvc: null
     }
   },
   computed: {
@@ -252,94 +258,79 @@ export default {
     }
   },
   async mounted() {
-        const stripeKey = import.meta.env.VITE_PK_KEY_STRIPE;
-        if (!stripeKey) {
-            console.warn('Missing Stripe public key (VITE_PK_KEY_STRIPE). Skipping Stripe init.');
-            return;
-        }
-        this.stripe = await loadStripe(stripeKey);
-        this.elements = this.stripe.elements();
+    const stripeKey = import.meta.env.VITE_PK_KEY_STRIPE;
+    if (!stripeKey) {
+      console.warn('Missing Stripe public key (VITE_PK_KEY_STRIPE). Skipping Stripe init.');
+      return;
+    }
+    
+    this.stripe = await loadStripe(stripeKey);
+    this.elements = this.stripe.elements();
 
-    const style = {
-      base: {
-        color: '#32325d',
-        fontFamily: '"Helvetica Neue", Helvetica, sans-serif',
-        fontSmoothing: 'antialiased',
-        fontSize: '16px',
-        '::placeholder': {
-          color: '#aab7c4'
-        }
-      },
-      invalid: {
-        color: '#fa755a',
-        iconColor: '#fa755a'
-      }
-    };
-
-    this.elNumber = this.elements.create('cardNumber', { style });
+    this.elNumber = this.elements.create('cardNumber', { style: STRIPE_STYLE });
     this.elNumber.mount('#card-number');
 
-    this.elExpiry = this.elements.create('cardExpiry', { style });
+    this.elExpiry = this.elements.create('cardExpiry', { style: STRIPE_STYLE });
     this.elExpiry.mount('#card-expiry');
 
-    this.elCvc = this.elements.create('cardCvc', { style });
+    this.elCvc = this.elements.create('cardCvc', { style: STRIPE_STYLE });
     this.elCvc.mount('#card-cvc');
 
-    const numberWrapper = this.$el.querySelector('.input-custom-group')
-    const expiryWrapper = this.$el.querySelector('#card-expiry').parentElement
-    const cvcWrapper = this.$el.querySelector('#card-cvc').parentElement    
+    const numberWrapper = this.$el.querySelector('.input-custom-group');
+    const expiryWrapper = this.$el.querySelector('#card-expiry').parentElement;
+    const cvcWrapper = this.$el.querySelector('#card-cvc').parentElement;
 
-    this.elNumber.on('focus', () => numberWrapper.classList.add('is-focused'))
-    this.elNumber.on('blur',  () => numberWrapper.classList.remove('is-focused'))
+    this.elNumber.on('focus', () => numberWrapper.classList.add('is-focused'));
+    this.elNumber.on('blur',  () => numberWrapper.classList.remove('is-focused'));
 
-    this.elExpiry.on('focus', () => expiryWrapper.classList.add('is-focused'))
-    this.elExpiry.on('blur',  () => expiryWrapper.classList.remove('is-focused'))
+    this.elExpiry.on('focus', () => expiryWrapper.classList.add('is-focused'));
+    this.elExpiry.on('blur',  () => expiryWrapper.classList.remove('is-focused'));
 
-    this.elCvc.on('focus', () => cvcWrapper.classList.add('is-focused'))
-    this.elCvc.on('blur',  () => cvcWrapper.classList.remove('is-focused'))
+    this.elCvc.on('focus', () => cvcWrapper.classList.add('is-focused'));
+    this.elCvc.on('blur',  () => cvcWrapper.classList.remove('is-focused'));
   },
   methods: {
     maskphone(e) {
-      let value = e.target.value.replace(/\D/g, "");
-      value = value.slice(0, 10);
+      const value = e.target.value.replace(/\D/g, "").slice(0, 10);
       e.target.value = value;
       this.form.number_phone = value;
     },
+    
     async InitStripe() {
+      if (!this.isFormValid) {
+        alert("Por favor, completa todos los campos y acepta los términos.");
+        return;
+      }
 
-        if (!this.isFormValid) {
-            alert("Por favor, completa todos los campos y acepta los términos.");
-            return;
-        }
+      this.loading = true;
 
-        this.loading = true;
+      const data = {
+        name: this.form.name,
+        surname: this.form.surname,
+        email: this.form.email,
+        phone: this.form.number_phone,
+        amount: this.priceConfig.amount * 100,
+        currency: this.priceConfig.currency,
+      };
+      
+      const pay_target = {
+        type: 'card',
+        card: this.elNumber,
+        elExpiry: this.elExpiry,
+        elCvc: this.elCvc
+      };
 
-        const data = {
-            name: this.form.name,
-            surname: this.form.surname,
-            email: this.form.email,
-            phone: this.form.number_phone,
-            amount: this.price * 100, 
-            currency: 'mxn',
-        }
-        const pay_target = {
-            type: 'card',
-            card: this.elNumber,
-            elExpiry: this.elExpiry,
-            elCvc: this.elCvc
-        }
+      const result = await StripeConection(data, pay_target, this.stripe);
 
-        const result = await StripeConection(data, pay_target, this.stripe);
-
-        if (result.ok) {
-            this.paymentId = result.paymentId;
-            this.receiptUrl = result.receiptUrl;
-        } else {
-            this.paymentError = result.error || true;
-        }
+      if (result.ok) {
+        this.paymentId = result.paymentId;
+        this.receiptUrl = result.receiptUrl;
+      } else {
+        this.paymentError = result.error || true;
+      }
 
       this.loading = false;
-        }
+    }
   }
 }
 </script>

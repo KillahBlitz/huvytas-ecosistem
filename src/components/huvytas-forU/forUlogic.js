@@ -53,8 +53,7 @@ export async function StripeConection(formdata, pay_target, stripe) {
       }
     );
     if (!createIntentRes.ok) {
-      const text = await createIntentRes.text().catch(() => "");
-      return { ok: false, error: `Backend error (${createIntentRes.status}): ${text}` };
+      return { ok: false, error: true };
     }
     const intentData = await createIntentRes.json();
     if (!intentData.client_secret) {
@@ -90,16 +89,15 @@ export async function StripeConection(formdata, pay_target, stripe) {
       }
     );
     if (!createProdRes.ok) {
-      const text = await createProdRes.text().catch(() => "");
-      return { ok: false, error: `Post-payment error (${createProdRes.status}): ${text}` };
+      return { ok: false, error: true };
     }
     const prodData = await createProdRes.json();
     if (prodData.error) {
-      return { ok: false, error: prodData.error };
+      return { ok: false, error: true };
     }
 
     if (!prodData.payment) {
-      return { ok: false, error: "Hubo un problema de nuestra parte. Contacta a soporte." };
+      return { ok: false, error: true };
     }
 
     return {
