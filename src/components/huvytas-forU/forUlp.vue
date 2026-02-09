@@ -4,12 +4,12 @@
             <img class="logo" src="../../assets/forUmedia/Logo4you.png"/>
             <div class="box" id="demostration">
                 <div class="container">
-                    <h1 id="title">La forma mas facil de<br/>proteger a tu familia en internet.</h1>
-                    <p class="subtitle">Una sola suite con multiples servicios de ciberseguridad</p>
+                    <h1 id="title">La forma más fácil de<br/>proteger a tu familia en internet.</h1>
+                    <p class="subtitle">Una sola suite con múltiples servicios de ciberseguridad</p>
                     <img id="ImageDemo" src="../../assets/forUmedia/BannerLP.jpg" />
                 </div>
                 <div id="price" class="container mt-3">
-                    <h3 class="text-center mb-2"> Protege hasta 10 dispositivos por mes</h3>
+                    <h3 class="text-center mb-2"> Protege hasta 10 dispositivos</h3>
                     <div class="row justify-content-center mt-4">
                         <div class="col-5 nonoffer-box text-center fw-bold">
                             <div>Precio normal:</div>
@@ -173,8 +173,8 @@ import { StripeConection } from './forUlogic.js';
 
 const PRICE_CONFIG = {
   amount: 250,
-  normalDisplay: '$315 MXN',
-  offerDisplay: '$250 MXN',
+  normalDisplay: '$315 MXN/mes',
+  offerDisplay: '$250 MXN/mes',
   currency: 'mxn'
 };
 
