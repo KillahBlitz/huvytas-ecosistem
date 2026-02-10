@@ -4,7 +4,7 @@
             <img class="logo" src="../../assets/forUmedia/Logo4you.png"/>
             <div class="box" id="demostration">
                 <div class="container">
-                    <h1 id="title">La forma más fácil de<br/>proteger a tu familia en internet.</h1>
+                    <h1 id="title" style="font-size: 1.0rem;">La forma más fácil de<br/>proteger a tu familia en internet.</h1>
                     <p class="subtitle">Una sola suite con múltiples servicios de ciberseguridad</p>
                     <img id="ImageDemo" src="../../assets/forUmedia/BannerLP.jpg" />
                 </div>
